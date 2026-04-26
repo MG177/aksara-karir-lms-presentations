@@ -7,33 +7,33 @@ export type TimelineSectionVariant = 'default' | 'presentation';
 
 const timelineEvents = [
   {
-    date: '2-3 March',
-    title: 'Brainstorm Ideas',
-    description: 'Ideation, problem definition, and conceptualizing the core features of WIWOKDETOK.',
+    date: 'Phase 1',
+    title: 'Discovery & docs',
+    description: 'Align on Aksara Karir personas, MOC scope in/out, and feature acceptance under docs/features. Commercial items stay “to be agreed” until an SOW references amounts.',
     icon: <Lightbulb className="w-6 h-6 text-warning" />,
     color: 'border-warning/30 bg-warning/10',
     dotColor: 'bg-warning',
   },
   {
-    date: '3-4 March',
-    title: 'Building PRD & Documentation',
-    description: 'Drafting the Product Requirements Document, defining acceptance criteria, and establishing the single source of truth.',
+    date: 'Phase 2',
+    title: 'Architecture lock',
+    description: 'Next.js App Router, Supabase Auth, Postgres + TypeORM, R2, Resend, WAHA, certificate pipeline—captured in docs/architecture and docs/decisions.',
     icon: <FileText className="w-6 h-6 text-ink" />,
     color: 'border-border bg-surface',
     dotColor: 'bg-ink',
   },
   {
-    date: '4-13 March',
-    title: 'Developing',
-    description: 'Vibe coding and document-driven system development. Building the full web architecture and AI integrations.',
+    date: 'Phase 3',
+    title: 'Implementation',
+    description: 'Build registration, schedules, repository, certificates, and notifications against feat-* docs; Playwright e2e on critical paths.',
     icon: <Code className="w-6 h-6 text-success" />,
     color: 'border-success/30 bg-success/10',
     dotColor: 'bg-success',
   },
   {
-    date: '15 March',
-    title: 'Building Proposal',
-    description: 'Finalizing the presentation, documentation, and this very proposal page for submission.',
+    date: 'Phase 4',
+    title: 'Stabilization / handover',
+    description: 'Address backlog P0 items (crons, backups, RLS evaluation, staging, observability) under retainer or sprint—no fabricated calendar dates in-repo.',
     icon: <Rocket className="w-6 h-6 text-danger" />,
     color: 'border-danger/30 bg-danger/10',
     dotColor: 'bg-danger',
@@ -70,7 +70,7 @@ export default function TimelineSection({ variant = 'default' }: TimelineSection
                 : 'font-display text-2xl sm:text-4xl md:text-5xl font-bold uppercase tracking-tighter mb-4'
             }
           >
-            Project Timeline
+            Delivery timeline
           </h2>
           <p
             className={
@@ -79,7 +79,7 @@ export default function TimelineSection({ variant = 'default' }: TimelineSection
                 : 'text-ink-muted max-w-2xl mx-auto text-base sm:text-lg font-mono'
             }
           >
-            From concept to production-ready system in under two weeks.
+            Phased delivery with explicit stabilization—calendar dates and IDR figures only when they appear in your executed SOW or commercial appendix, not in this repo.
           </p>
         </motion.div>
 

@@ -1,4 +1,6 @@
-# WIWOKDETOK project proposal (Next.js)
+# Aksara Karir stakeholder deck (Next.js)
+
+Proposal and presentation site for **Aksara Karir** (mining/geology LMS, Indonesia), delivered by **Lumen Dev**. Product facts live under `docs/` (MOC, features, architecture, decisions, backlog). The `docs/` path is tracked in this repository for the presentation project.
 
 Run the proposal site locally.
 

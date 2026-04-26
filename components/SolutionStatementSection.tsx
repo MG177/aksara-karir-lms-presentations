@@ -3,9 +3,9 @@
 import { motion, useReducedMotion } from 'motion/react';
 
 const stack = [
-  { name: 'Talk Ledger', line: 'One feed: what they promised and what came after.' },
-  { name: 'Bang Jaga AI', line: 'Plain-language help with rules, plus a complaint you can file with photos.' },
-  { name: 'Walk-o-Meter', line: 'A map so you see what is really going on near you.' },
+  { name: 'Registration & roles', line: 'Supabase Auth–backed access; learners and operators see what their role allows.' },
+  { name: 'Schedule & cohorts', line: 'Published programs and sessions so nobody trains on the wrong day or version.' },
+  { name: 'Repository & certificates', line: 'R2-backed files plus PDF certificates—evidence that completion actually happened.' },
 ];
 
 const listVariants = {
@@ -121,7 +121,7 @@ export default function SolutionStatementSection() {
             >
               <span className="relative inline-block">
                 <span className="relative z-[1] text-transparent bg-clip-text bg-gradient-to-br from-[#6EE7B7] via-success to-emerald-700 [filter:drop-shadow(0_4px_32px_rgba(16,185,129,0.35))] dark:from-[#34D399] dark:via-success dark:to-emerald-400">
-                  One app
+                  One system
                 </span>
                 {/* Animated shimmer bar */}
                 <span
@@ -138,13 +138,13 @@ export default function SolutionStatementSection() {
               </span>
               <br />
               <span className="relative z-[1] text-ink [text-shadow:0_2px_40px_rgba(15,23,42,0.06)] dark:[text-shadow:0_4px_48px_rgba(0,0,0,0.5)]">
-                puts it together
+                for the training lifecycle
               </span>
             </motion.h2>
           </div>
 
           <p className="relative z-[1] mt-9 max-w-3xl font-display text-xl font-bold tracking-tight text-ink sm:mt-11 sm:text-2xl md:text-3xl">
-            WIWOKDETOK — promises, rules, and what you see on the ground, in one flow.
+            Aksara Karir — registration, schedules, R2-backed materials, PDF certificates, Resend email, and WAHA WhatsApp where configured—all specified under <span className="font-mono text-lg sm:text-xl md:text-2xl">docs/features</span>.
           </p>
 
           <motion.ul

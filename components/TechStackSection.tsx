@@ -1,31 +1,31 @@
 'use client';
 
 import { motion } from 'motion/react';
-import { Database, Layout, MapPin, Zap } from 'lucide-react';
+import { Database, Layout, MessageSquare, Zap } from 'lucide-react';
 
 const stack = [
   {
     category: 'Frontend',
     icon: <Layout className="w-8 h-8 text-success" />,
-    items: ['Next.js 16', 'App Router', 'Tailwind CSS v4', 'Motion'],
+    items: ['Next.js App Router', 'React 19', 'Tailwind CSS v4', 'Motion'],
     color: 'border-success/30 bg-success/10',
   },
   {
-    category: 'Database & Auth',
+    category: 'Auth & data',
     icon: <Database className="w-8 h-8 text-success" />,
-    items: ['Supabase', 'Auth (Google OAuth + Email)', 'pgvector', 'Storage'],
+    items: ['Supabase Auth', 'PostgreSQL', 'TypeORM entities/migrations', 'RLS backlog per ADR'],
     color: 'border-success/30 bg-success/10',
   },
   {
-    category: 'AI & PDF',
+    category: 'Files & PDF',
     icon: <Zap className="w-8 h-8 text-warning" />,
-    items: ['Google Gemini Flash', 'RAG (embeddings)', 'Puppeteer (PDF)', 'Server Actions'],
+    items: ['Cloudflare R2 (S3)', 'Certificate PDF pipeline', 'Server Actions / route handlers'],
     color: 'border-warning/30 bg-warning/10',
   },
   {
-    category: 'Map & Deploy',
-    icon: <MapPin className="w-8 h-8 text-ink-muted" />,
-    items: ['MapLibre GL JS', 'OpenStreetMap', 'Vercel', 'Resend (Email)'],
+    category: 'Comms & quality',
+    icon: <MessageSquare className="w-8 h-8 text-ink-muted" />,
+    items: ['Resend (email)', 'WAHA (WhatsApp)', 'Playwright e2e', 'Optional Gemini assist'],
     color: 'border-border bg-surface',
   },
 ];
@@ -42,10 +42,10 @@ export default function TechStackSection() {
           className="mb-6 md:mb-16 text-center"
         >
           <h2 className="font-display text-2xl sm:text-4xl md:text-5xl font-bold uppercase tracking-tighter mb-2 md:mb-4">
-            Technology Stack
+            Technology stack
           </h2>
           <p className="text-ink-muted max-w-2xl mx-auto text-sm sm:text-lg font-mono px-0">
-            Next.js 16, Supabase, Gemini Flash, MapLibre. FCP &lt; 2s on 4G.
+            Matches docs/context/system-overview.md and docs/architecture/frontend-stack.md (exact Next minor from package.json).
           </p>
         </motion.div>
 
@@ -84,36 +84,41 @@ export default function TechStackSection() {
           transition={{ duration: 0.6 }}
           className="mt-12 md:mt-16 p-6 sm:p-8 rounded-2xl bg-surface border border-border"
         >
-          <h3 className="font-display text-xl sm:text-2xl font-bold mb-6">API & Integrations</h3>
+          <h3 className="font-display text-xl sm:text-2xl font-bold mb-6">Integrations</h3>
           <div className="overflow-x-auto -mx-2 px-2">
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="border-b border-border font-mono text-xs uppercase tracking-wider text-ink-muted">
-                  <th className="p-3 pl-0 sm:p-4">Service / API</th>
-                  <th className="p-3 sm:p-4">Function</th>
-                  <th className="hidden sm:table-cell p-4 pr-0">Data Used</th>
+                  <th className="p-3 pl-0 sm:p-4">Service</th>
+                  <th className="p-3 sm:p-4">Role</th>
+                  <th className="hidden sm:table-cell p-4 pr-0">Notes</th>
                 </tr>
               </thead>
               <tbody className="font-mono text-sm">
                 <tr className="border-b border-border/50">
-                  <td className="p-3 pl-0 sm:p-4 font-medium text-ink align-top">Google Gemini API</td>
-                  <td className="p-3 sm:p-4 text-ink-muted align-top">RAG chat, summarization, text embeddings</td>
-                  <td className="hidden sm:table-cell p-4 pr-0 text-ink-muted align-top">User queries, Perda/UU text, promise texts</td>
+                  <td className="p-3 pl-0 sm:p-4 font-medium text-ink align-top">Supabase Auth</td>
+                  <td className="p-3 sm:p-4 text-ink-muted align-top">Sessions / OAuth or email patterns per project config</td>
+                  <td className="hidden sm:table-cell p-4 pr-0 text-ink-muted align-top">Postgres may be hosted on Supabase; domain access via TypeORM</td>
                 </tr>
                 <tr className="border-b border-border/50">
-                  <td className="p-3 pl-0 sm:p-4 font-medium text-ink align-top">MapLibre GL JS</td>
-                  <td className="p-3 sm:p-4 text-ink-muted align-top">Interactive map rendering, clustering</td>
-                  <td className="hidden sm:table-cell p-4 pr-0 text-ink-muted align-top">GeoJSON coordinates, map tiles</td>
+                  <td className="p-3 pl-0 sm:p-4 font-medium text-ink align-top">Cloudflare R2</td>
+                  <td className="p-3 sm:p-4 text-ink-muted align-top">Repository objects, large binaries</td>
+                  <td className="hidden sm:table-cell p-4 pr-0 text-ink-muted align-top">S3-compatible SDK paths in app code</td>
                 </tr>
                 <tr className="border-b border-border/50">
-                  <td className="p-3 pl-0 sm:p-4 font-medium text-ink align-top">Supabase REST/Realtime</td>
-                  <td className="p-3 sm:p-4 text-ink-muted align-top">Data sync, auth, vector search</td>
-                  <td className="hidden sm:table-cell p-4 pr-0 text-ink-muted align-top">User profiles, votes, comments, embeddings</td>
+                  <td className="p-3 pl-0 sm:p-4 font-medium text-ink align-top">Resend</td>
+                  <td className="p-3 sm:p-4 text-ink-muted align-top">Transactional email</td>
+                  <td className="hidden sm:table-cell p-4 pr-0 text-ink-muted align-top">Enrollment + certificate-ready notices</td>
+                </tr>
+                <tr className="border-b border-border/50">
+                  <td className="p-3 pl-0 sm:p-4 font-medium text-ink align-top">WAHA</td>
+                  <td className="p-3 sm:p-4 text-ink-muted align-top">WhatsApp HTTP API</td>
+                  <td className="hidden sm:table-cell p-4 pr-0 text-ink-muted align-top">ADR: WAHA vs Meta; ops-owned session</td>
                 </tr>
                 <tr>
-                  <td className="p-3 pl-0 sm:p-4 font-medium text-ink align-top">Resend API</td>
-                  <td className="p-3 sm:p-4 text-ink-muted align-top">Transactional emails, notifications</td>
-                  <td className="hidden sm:table-cell p-4 pr-0 text-ink-muted align-top">Email addresses, notification content</td>
+                  <td className="p-3 pl-0 sm:p-4 font-medium text-ink align-top">Google Gemini (optional)</td>
+                  <td className="p-3 sm:p-4 text-ink-muted align-top">Assistive generation if feature calls for it</td>
+                  <td className="hidden sm:table-cell p-4 pr-0 text-ink-muted align-top">Not required for core LMS flows in MOC</td>
                 </tr>
               </tbody>
             </table>

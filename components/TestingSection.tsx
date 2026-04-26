@@ -6,23 +6,23 @@ import { Activity, CheckCircle, FileCheck, Search } from 'lucide-react';
 const steps = [
   {
     icon: <Search className="w-5 h-5 text-success" />,
-    title: 'E2E Coverage',
-    desc: 'Playwright E2E for profile Watchdog levels: baseline, XP increase, level transition at 100 XP, persistence. Auth guard on protected actions.',
+    title: 'Playwright e2e',
+    desc: 'Critical-path coverage for registration → schedule → repository download → certificate happy paths; auth guards on admin actions.',
   },
   {
     icon: <Activity className="w-5 h-5 text-warning" />,
-    title: 'Performance Targets',
-    desc: 'Home feed FCP < 2s; evidence feed FCP < 1.5s; all on 4G. Non-functional requirements from PRD §6.',
+    title: 'Performance targets',
+    desc: 'Targets belong in the executed SOW or feat acceptance—not fabricated here. Instrument after staging exists (backlog).',
   },
   {
     icon: <FileCheck className="w-5 h-5 text-ink-muted" />,
     title: 'Accessibility',
-    desc: 'WCAG 2.1 AA minimum. All interactive elements keyboard-navigable. Min tap target 48×48dp.',
+    desc: 'Keyboard navigable controls, semantic headings on slides, focus-visible styles—baseline for stakeholder-facing surfaces.',
   },
   {
     icon: <CheckCircle className="w-5 h-5 text-success" />,
-    title: 'Moderation & Security',
-    desc: 'UGC thresholds per feature docs. Malware scan on uploads. Location data never exposed beyond city-level.',
+    title: 'Security & uploads',
+    desc: 'Auth for privileged routes, virus-scan/size policy per feat-file-repository, no payment secrets in-app (gateway out of scope).',
   },
 ];
 
@@ -38,11 +38,11 @@ export default function TestingSection() {
             transition={{ duration: 0.8 }}
           >
             <h2 className="font-display text-4xl md:text-5xl font-bold uppercase tracking-tighter mb-6">
-              Quality Assurance & <br />
-              <span className="text-ink-muted">Feedback</span>
+              Quality &amp; <br />
+              <span className="text-ink-muted">verification</span>
             </h2>
             <p className="text-ink-muted text-lg font-mono leading-relaxed mb-8">
-              E2E tests cover gamification flows and auth guards. Performance, accessibility, and moderation rules are defined per feature spec.
+              Playwright backs the LMS flows documented under docs/features. Broader perf budgets wait for staging and observability backlog items—no fake millisecond SLAs in this deck.
             </p>
 
             <div className="space-y-6">
@@ -77,16 +77,15 @@ export default function TestingSection() {
             <div className="absolute inset-0 bg-grid-pattern opacity-20" />
             <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-success to-transparent opacity-50" />
 
-            {/* Abstract representation of test coverage */}
             <div className="relative z-10 w-3/4 h-3/4 border border-border bg-background rounded-lg p-6 flex flex-col gap-4 backdrop-blur-sm shadow-lg">
               <div className="flex justify-between items-center border-b border-border pb-4">
                 <div className="font-mono text-xs text-success uppercase tracking-widest flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-success animate-pulse" /> E2E Coverage
+                  <span className="w-2 h-2 rounded-full bg-success animate-pulse" /> Playwright
                 </div>
-                <div className="font-mono text-xs text-ink-muted">profile-watchdog.spec.ts</div>
+                <div className="font-mono text-xs text-ink-muted">e2e / critical paths</div>
               </div>
               <div className="flex-1 flex flex-col gap-2">
-                {['Profile Watchdog Level', 'XP Increase', 'Level Transition', 'Auth Guard', 'FCP Targets'].map((label, i) => (
+                {['Auth gate', 'Schedule view', 'R2 download', 'Certificate PDF', 'Email hook'].map((label, i) => (
                   <div key={i} className="flex items-center gap-4">
                     <div className="w-24 h-2 bg-border rounded-full overflow-hidden">
                       <motion.div

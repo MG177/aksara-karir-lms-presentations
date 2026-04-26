@@ -5,19 +5,19 @@ import { AlertTriangle, CheckCircle2, XCircle } from 'lucide-react';
 
 const competitors = [
   {
-    name: 'Traditional Media / News',
-    strengths: ['Wide reach', 'Established'],
-    weaknesses: ['No verification', 'Ephemeral', 'No accountability tracking'],
+    name: 'Spreadsheets & shared drives',
+    strengths: ['Familiar', 'Fast to start'],
+    weaknesses: ['No single access model', 'Weak audit trail', 'Version drift on safety-critical PDFs'],
   },
   {
-    name: 'Social Media Activism',
-    strengths: ['Viral potential', 'Community-driven'],
-    weaknesses: ['Unverified claims', 'Echo chambers', 'No legal grounding'],
+    name: 'Generic chat + email',
+    strengths: ['Everyone already has it'],
+    weaknesses: ['No structured schedules', 'Certificates live outside the system', 'Hard to prove who saw what'],
   },
   {
-    name: 'WIWOKDETOK',
-    strengths: ['Single source of truth', 'AI + community verification', 'Legal tools built-in'],
-    weaknesses: ['Requires user participation', 'Crawl dependency'],
+    name: 'Aksara Karir (Lumen Dev)',
+    strengths: ['Auth + TypeORM domain model', 'R2 file repository', 'PDF certificates', 'Resend + WAHA hooks'],
+    weaknesses: ['Yellow health: crons/backups/RLS/staging in backlog', 'No payment gateway until legal entity'],
     isOurs: true,
   },
 ];
@@ -65,10 +65,10 @@ export default function ProblemSection() {
         >
           <h2 className="font-display text-2xl sm:text-3xl md:text-5xl font-bold uppercase tracking-tighter mb-3 md:mb-4 flex items-center gap-3 md:gap-4">
             <AlertTriangle className="w-6 h-6 sm:w-8 sm:h-8 text-danger flex-shrink-0" />
-            <span className="break-words">Problem & Urgency</span>
+            <span className="break-words">Problem &amp; urgency</span>
           </h2>
           <p className="text-ink-muted max-w-2xl text-base sm:text-lg font-mono">
-            Politicians make environmental promises; citizens have no way to verify what was said vs. what is actually happening on the ground. The gap between rhetoric and reality undermines trust and blocks accountability.
+            Mining and geology training in Indonesia must be traceable: who enrolled, which schedule they followed, which file version they used, and what certificate was issued. Informal tooling breaks under audits and turnover.
           </p>
         </motion.div>
 
@@ -115,7 +115,7 @@ export default function ProblemSection() {
           <table className="w-full text-left border-collapse">
             <thead>
               <tr className="border-b border-border font-mono text-xs uppercase tracking-wider text-ink-muted">
-                <th className="p-4 pl-0">Platform</th>
+                <th className="p-4 pl-0">Approach</th>
                 <th className="p-4">Strengths</th>
                 <th className="p-4">Weaknesses</th>
               </tr>
@@ -147,7 +147,7 @@ export default function ProblemSection() {
           </table>
         </div>
 
-        {/* Impact of the Website */}
+        {/* Impact */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -155,15 +155,15 @@ export default function ProblemSection() {
           transition={{ duration: 0.6 }}
           className="mt-12 md:mt-0 p-6 sm:p-8 rounded-2xl bg-background border border-border"
         >
-          <h3 className="font-display text-xl sm:text-2xl font-bold mb-4 sm:mb-6">Impact of the Website</h3>
+          <h3 className="font-display text-xl sm:text-2xl font-bold mb-4 sm:mb-6">Why it matters</h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
             <div className="flex gap-3">
               <div className="w-8 h-8 rounded-full bg-success/10 flex items-center justify-center flex-shrink-0 mt-1">
                 <span className="text-success font-bold font-mono text-sm">1</span>
               </div>
               <div>
-                <h4 className="font-bold text-ink mb-1">Restored Public Trust</h4>
-                <p className="text-sm text-ink-muted font-mono leading-relaxed">Creates a transparent, verifiable record that holds officials accountable to their environmental promises.</p>
+                <h4 className="font-bold text-ink mb-1">Audit-ready records</h4>
+                <p className="text-sm text-ink-muted font-mono leading-relaxed">Enrollment, schedules, and certificates stay tied to identities instead of lost in threads.</p>
               </div>
             </div>
             <div className="flex gap-3">
@@ -171,8 +171,8 @@ export default function ProblemSection() {
                 <span className="text-success font-bold font-mono text-sm">2</span>
               </div>
               <div>
-                <h4 className="font-bold text-ink mb-1">Citizen Empowerment</h4>
-                <p className="text-sm text-ink-muted font-mono leading-relaxed">Equips ordinary citizens with AI-driven legal tools to report violations effectively and safely.</p>
+                <h4 className="font-bold text-ink mb-1">One materials pipeline</h4>
+                <p className="text-sm text-ink-muted font-mono leading-relaxed">R2-backed repository reduces “wrong revision in the field” risk for geology and safety modules.</p>
               </div>
             </div>
             <div className="flex gap-3">
@@ -180,8 +180,8 @@ export default function ProblemSection() {
                 <span className="text-success font-bold font-mono text-sm">3</span>
               </div>
               <div>
-                <h4 className="font-bold text-ink mb-1">Data-Driven Policy Pressure</h4>
-                <p className="text-sm text-ink-muted font-mono leading-relaxed">Aggregates community evidence into actionable data that NGOs and media can use to drive real change.</p>
+                <h4 className="font-bold text-ink mb-1">Honest delivery posture</h4>
+                <p className="text-sm text-ink-muted font-mono leading-relaxed">MOC health is yellow: stabilization backlog covers crons, backups, optional RLS, staging, observability—not hidden.</p>
               </div>
             </div>
             <div className="flex gap-3">
@@ -189,8 +189,8 @@ export default function ProblemSection() {
                 <span className="text-success font-bold font-mono text-sm">4</span>
               </div>
               <div>
-                <h4 className="font-bold text-ink mb-1">Environmental Visibility</h4>
-                <p className="text-sm text-ink-muted font-mono leading-relaxed">Maps local ecological issues in real-time, making invisible problems impossible to ignore.</p>
+                <h4 className="font-bold text-ink mb-1">Commercial clarity</h4>
+                <p className="text-sm text-ink-muted font-mono leading-relaxed">No in-app payment gateway until legal entity; billing stays off-platform per docs until then.</p>
               </div>
             </div>
           </div>

@@ -5,23 +5,23 @@ import { ShieldCheck, Server, Layers, Cpu } from 'lucide-react';
 
 const features = [
   {
-    title: 'Fully Functional Architecture',
-    description: 'Not a mockup. Real database, real authentication, and live API integrations.',
+    title: 'Working architecture',
+    description: 'Next.js App Router with real auth, Postgres via TypeORM, and R2-backed uploads—not a clickable mock.',
     icon: <Server className="w-6 h-6 text-success" />,
   },
   {
-    title: 'Enterprise-Grade Tech',
-    description: 'Built on Next.js App Router, Supabase, and pgvector for scalable performance.',
+    title: 'Documented stack',
+    description: 'Supabase Auth, Resend, WAHA, certificate PDF pipeline—aligned with docs/context/system-overview.md.',
     icon: <Layers className="w-6 h-6 text-success" />,
   },
   {
-    title: 'Advanced AI Integration',
-    description: 'Production RAG pipelines using Gemini Flash and vector embeddings, not just simple API wrappers.',
+    title: 'Assistive AI (where specified)',
+    description: 'Gemini may support optional assistive flows; the LMS spine is schedules, files, and certificates per feature docs.',
     icon: <Cpu className="w-6 h-6 text-success" />,
   },
   {
-    title: 'Secure & Tested',
-    description: 'Implemented with strict boundaries, authentication flows, and thorough documentation.',
+    title: 'Security posture (honest)',
+    description: 'Auth-gated actions and service-layer checks are in play; MOC yellow items—cron/backup/RLS/staging/observability—are stabilization backlog, not “done.”',
     icon: <ShieldCheck className="w-6 h-6 text-success" />,
   },
 ];
@@ -44,14 +44,14 @@ export default function ProductionReadySection() {
           >
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-success/10 border border-success/30 text-success font-mono text-xs font-bold uppercase tracking-wider mb-6">
               <span className="w-2 h-2 rounded-full bg-success animate-pulse" />
-              Live & Scalable
+              Ship-ready core, yellow health
             </div>
             <h2 className="font-display text-3xl sm:text-5xl md:text-6xl font-bold uppercase tracking-tighter mb-6 leading-[1.1]">
-              Production Ready.<br />
-              <span className="text-ink-muted">Not just a final exam project.</span>
+              Built for go-live—<br />
+              <span className="text-ink-muted">with a stabilization lane.</span>
             </h2>
             <p className="text-ink-muted font-mono text-base sm:text-lg leading-relaxed mb-8">
-              We aim higher than typical competition entries. WIWOKDETOK is engineered with high-quality, fully functional architecture designed for real-world deployment and scalability.
+              Aksara Karir is engineered for real operators and learners. Per docs/MOC.md, overall health is <strong className="text-ink">yellow</strong>: expect a retainer or sprint for crons, backups, optional RLS, staging, and observability—not a silent “hardening complete” story.
             </p>
           </motion.div>
 
@@ -63,7 +63,7 @@ export default function ProductionReadySection() {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="grid grid-cols-1 sm:grid-cols-2 gap-4"
           >
-            {features.map((feature, idx) => (
+            {features.map((feature) => (
               <div
                 key={feature.title}
                 className="p-6 rounded-2xl bg-surface border border-border hover:border-success/30 transition-colors group"
