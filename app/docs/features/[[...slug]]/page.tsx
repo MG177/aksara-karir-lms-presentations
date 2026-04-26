@@ -44,7 +44,7 @@ function DocIndex() {
         Feature specs
       </h1>
       <p className="text-ink-muted font-mono text-sm mb-8">
-        WIWOKDETOK v1.1 MVP — The Talk Ledger, Bang Jaga AI, Walk-o-Meter.
+        LMS feature specs — registration, schedule, file repository, certificates (see PRD summary).
       </p>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
         {DOCS.map(({ slug, label }) => (

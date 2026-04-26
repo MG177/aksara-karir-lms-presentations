@@ -36,8 +36,8 @@ export function ProposalSections({ videoMp4Url, videoWebmUrl }: ProposalVideoUrl
   return (
     <>
       <HeroSection />
-      {/* <ProblemStatementSection />
-      <SolutionStatementSection /> */}
+      <ProblemStatementSection />
+      <SolutionStatementSection />
       <ProblemSection />
       <SolutionsSection />
       <ScopeSection />
@@ -45,6 +45,7 @@ export function ProposalSections({ videoMp4Url, videoWebmUrl }: ProposalVideoUrl
       <ProductionReadySection />
       <TimelineSection />
       <DocDrivenSection />
+      <InfrastructureSection />
       <TechStackSection />
       <TestingSection />
       <AttachmentsSection />
@@ -54,38 +55,27 @@ export function ProposalSections({ videoMp4Url, videoWebmUrl }: ProposalVideoUrl
   );
 }
 
-// export const PROPOSAL_SLIDE_ENTRIES: SlideEntry<ProposalVideoUrls>[] = [
-//   { id: 'hero', title: 'Hero', render: () => <HeroSection /> },
-//   { id: 'problem', title: 'Problem', render: () => <ProblemSection /> },
-//   { id: 'solutions', title: 'Solutions', render: () => <SolutionsSection /> },
-//   { id: 'scope', title: 'Scope', render: () => <ScopeSection /> },
-//   { id: 'uniqueness', title: 'Uniqueness', render: () => <UniquenessSection /> },
-//   { id: 'production', title: 'Production ready', render: () => <ProductionReadySection /> },
-//   { id: 'timeline', title: 'Timeline', render: () => <TimelineSection variant="presentation" /> },
-//   { id: 'testing', title: 'Testing', render: () => <TestingSection /> },
-//   { id: 'attachments', title: 'Attachments', render: () => <AttachmentsSection /> },
-//   {
-//     id: 'demo',
-//     title: 'Demo',s
-//     render: ({ videoMp4Url, videoWebmUrl }) => (
-//       <DemoSection videoMp4Url={videoMp4Url} videoWebmUrl={videoWebmUrl} />
-//     ),
-//   },
-//   { id: 'footer', title: 'Closing', render: () => <ProposalFooter /> },
-// ];
-
 export const PROPOSAL_SLIDE_ENTRIES: SlideEntry<ProposalVideoUrls>[] = [
   { id: 'hero', title: 'Hero', render: () => <HeroSection /> },
   { id: 'problem-statement', title: 'The problem', render: () => <ProblemStatementSection /> },
   { id: 'solution-statement', title: 'Our solution', render: () => <SolutionStatementSection /> },
-  // { id: 'problem', title: 'Problem', render: () => <ProblemSection /> },
-  // { id: 'solutions', title: 'Solutions', render: () => <SolutionsSection /> },
-  // { id: 'scope', title: 'Scope', render: () => <ScopeSection /> },
-  // { id: 'uniqueness', title: 'Uniqueness', render: () => <UniquenessSection /> },
-  // { id: 'production', title: 'Production ready', render: () => <ProductionReadySection /> },
-  { id: 'infrastructure', title: 'Infrastructure', render: () => <InfrastructureSection /> },
+  { id: 'problem', title: 'Friction', render: () => <ProblemSection /> },
+  { id: 'solutions', title: 'Four pillars', render: () => <SolutionsSection /> },
+  { id: 'scope', title: 'Scope', render: () => <ScopeSection /> },
+  { id: 'uniqueness', title: 'End-to-end', render: () => <UniquenessSection /> },
+  { id: 'production', title: 'Production-shaped', render: () => <ProductionReadySection /> },
+  { id: 'timeline', title: 'Journey', render: () => <TimelineSection variant="presentation" /> },
   { id: 'docs', title: 'Doc-driven', render: () => <DocDrivenSection /> },
-  // { id: 'tech', title: 'Tech stack', render: () => <TechStackSection /> },
-  { id: 'timeline', title: 'Timeline', render: () => <TimelineSection variant="presentation" /> },
+  { id: 'infrastructure', title: 'Materials & reminders', render: () => <InfrastructureSection /> },
+  { id: 'tech', title: 'Stack', render: () => <TechStackSection /> },
+  { id: 'testing', title: 'Quality', render: () => <TestingSection /> },
+  { id: 'attachments', title: 'Attachments', render: () => <AttachmentsSection /> },
+  {
+    id: 'demo',
+    title: 'Demo',
+    render: ({ videoMp4Url, videoWebmUrl }) => (
+      <DemoSection videoMp4Url={videoMp4Url} videoWebmUrl={videoWebmUrl} />
+    ),
+  },
   { id: 'footer', title: 'Closing', render: () => <ProposalFooter /> },
 ];

@@ -3,9 +3,10 @@
 import { motion, useReducedMotion } from 'motion/react';
 
 const stack = [
-  { name: 'Talk Ledger', line: 'One feed: what they promised and what came after.' },
-  { name: 'Bang Jaga AI', line: 'Plain-language help with rules, plus a complaint you can file with photos.' },
-  { name: 'Walk-o-Meter', line: 'A map so you see what is really going on near you.' },
+  { name: 'Registration', line: 'One account, then pay and enroll—admins see the same cohort roster.' },
+  { name: 'Schedule', line: 'Join opens fifteen minutes before; WhatsApp about an hour before when configured.' },
+  { name: 'File repository', line: 'Materials grouped by [Group] with expiry; downloads via short-lived presigned URLs.' },
+  { name: 'Certificates', line: 'PDF for the learner; QR on the page for anyone to verify.' },
 ];
 
 const listVariants = {
@@ -29,7 +30,6 @@ export default function SolutionStatementSection() {
 
   return (
     <section className="relative isolate overflow-hidden border-t border-border bg-surface min-h-0 py-20 sm:py-28 px-4 sm:px-6 md:px-12 lg:px-24">
-      {/* Top spectral rail */}
       <div
         className="pointer-events-none absolute inset-x-0 top-0 z-[2] h-px bg-gradient-to-r from-transparent via-success/50 to-transparent"
         aria-hidden
@@ -39,7 +39,6 @@ export default function SolutionStatementSection() {
         aria-hidden
       />
 
-      {/* Blooms — slow breathe */}
       <motion.div
         className="pointer-events-none absolute -left-1/4 top-0 h-[min(75%,32rem)] w-[min(85%,46rem)] rounded-full bg-[radial-gradient(closest-side,rgba(16,185,129,0.2),transparent)] blur-3xl"
         aria-hidden
@@ -76,12 +75,11 @@ export default function SolutionStatementSection() {
         aria-hidden
       />
 
-      {/* Giant watermark */}
       <p
         className="pointer-events-none absolute left-1/2 top-[6%] z-0 -translate-x-1/2 select-none font-display text-[clamp(6rem,22vw,14rem)] font-bold uppercase leading-none tracking-tighter text-success/[0.045] dark:text-success/[0.07]"
         aria-hidden
       >
-        One
+        Four
       </p>
 
       <div className="relative z-[1] mx-auto max-w-4xl">
@@ -100,7 +98,6 @@ export default function SolutionStatementSection() {
           </div>
 
           <div className="relative">
-            {/* Rotating conic halo behind headline */}
             <motion.div
               className="pointer-events-none absolute -left-[min(40%,12rem)] -top-[min(35%,8rem)] h-[min(90%,24rem)] w-[min(90%,24rem)] rounded-full opacity-[0.35] blur-3xl dark:opacity-[0.45]"
               style={{
@@ -121,9 +118,8 @@ export default function SolutionStatementSection() {
             >
               <span className="relative inline-block">
                 <span className="relative z-[1] text-transparent bg-clip-text bg-gradient-to-br from-[#6EE7B7] via-success to-emerald-700 [filter:drop-shadow(0_4px_32px_rgba(16,185,129,0.35))] dark:from-[#34D399] dark:via-success dark:to-emerald-400">
-                  One app
+                  One LMS
                 </span>
-                {/* Animated shimmer bar */}
                 <span
                   className="pointer-events-none absolute -bottom-2 left-0 h-1 w-full max-w-[6rem] overflow-hidden rounded-full sm:-bottom-2.5 sm:max-w-[7.5rem]"
                   aria-hidden
@@ -138,13 +134,13 @@ export default function SolutionStatementSection() {
               </span>
               <br />
               <span className="relative z-[1] text-ink [text-shadow:0_2px_40px_rgba(15,23,42,0.06)] dark:[text-shadow:0_4px_48px_rgba(0,0,0,0.5)]">
-                puts it together
+                for learners & admins
               </span>
             </motion.h2>
           </div>
 
           <p className="relative z-[1] mt-9 max-w-3xl font-display text-xl font-bold tracking-tight text-ink sm:mt-11 sm:text-2xl md:text-3xl">
-            WIWOKDETOK — promises, rules, and what you see on the ground, in one flow.
+            Registration, schedule, repository, and certificates—each with clear learner value and administrator control.
           </p>
 
           <motion.ul
