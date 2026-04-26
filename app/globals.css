@@ -1,0 +1,500 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+@import "tw-animate-css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --color-background: #FFFFFF;
+  --color-surface: #F8FAFC;
+  --color-surface-hover: #F1F5F9;
+  --color-ink: #0F172A;
+  --color-ink-muted: #64748B;
+  --color-ink-muted-light: #94A3B8;
+  --color-success: #10B981;
+  --color-success-hover: #059669;
+  --color-danger: #FA5538;
+  --color-warning: #F59E0B;
+  --color-border: #E2E8F0;
+  --grid-color: rgba(15, 23, 42, 0.06);
+  --color-accent: transparent;
+  --color-accent-border: transparent;
+  --color-accent-text: inherit;
+}
+
+.gray {
+  --color-background: #F0EDE8;
+  --color-surface: #FAFAF8;
+  --color-surface-hover: #E8E5DF;
+  --color-ink: #1A1A1A;
+  --color-ink-muted: #5C6058;
+  --color-ink-muted-light: #8A8D86;
+  --color-success: #4A7C59;
+  --color-success-hover: #3D6B4F;
+  --color-danger: #C4432B;
+  --color-warning: #C08B2C;
+  --color-border: #D6D3CC;
+  --grid-color: rgba(26, 26, 26, 0.05);
+}
+
+.civic {
+  --color-background: #FFFFFF;
+  --color-surface: #F4F4F5;
+  --color-surface-hover: #E4E4E7;
+  --color-ink: #09090B;
+  --color-ink-muted: #3F3F46;
+  --color-ink-muted-light: #71717A;
+  --color-success: #059669;
+  --color-success-hover: #047857;
+  --color-danger: #DC2626;
+  --color-warning: #D97706;
+  --color-border: #D4D4D8;
+  --grid-color: rgba(9, 9, 11, 0.08);
+  --color-accent: #E0F2FE;
+  --color-accent-border: #7DD3FC;
+  --color-accent-text: #0369A1;
+}
+
+.dark {
+  --color-background: #050505;
+  --color-surface: #0A0A0A;
+  --color-surface-hover: #141414;
+  --color-ink: #F8FAFC;
+  --color-ink-muted: #94A3B8;
+  --color-ink-muted-light: #64748B;
+  --color-border: #1E293B;
+  --grid-color: rgba(255, 255, 255, 0.04);
+}
+
+/* Client PDF capture: force readable light tokens on <html> (wins over .dark while exporting) */
+html[data-pdf-export='1'] {
+  color-scheme: light;
+  --color-background: #ffffff;
+  --color-surface: #f8fafc;
+  --color-surface-hover: #f1f5f9;
+  --color-ink: #0f172a;
+  --color-ink-muted: #64748b;
+  --color-ink-muted-light: #94a3b8;
+  --color-success: #10b981;
+  --color-success-hover: #059669;
+  --color-danger: #fa5538;
+  --color-warning: #f59e0b;
+  --color-border: #e2e8f0;
+  --grid-color: rgba(15, 23, 42, 0.06);
+  --color-accent: transparent;
+  --color-accent-border: transparent;
+  --color-accent-text: inherit;
+}
+
+/* Kill entrance / hover motion in the PDF capture strip (stylesheet animations still run otherwise). */
+html[data-pdf-export='1'] .presentation-pdf-capture-root,
+html[data-pdf-export='1'] .presentation-pdf-capture-root * {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* No scrollbar chrome in raster; let wide blocks grow instead of clipping (Problem table, Tech stack row, etc.) */
+html[data-pdf-export='1'] .presentation-pdf-capture-root,
+html[data-pdf-export='1'] .presentation-pdf-capture-root * {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+
+html[data-pdf-export='1'] .presentation-pdf-capture-root *::-webkit-scrollbar {
+  width: 0 !important;
+  height: 0 !important;
+  display: none !important;
+}
+
+html[data-pdf-export='1'] .presentation-pdf-capture-root .overflow-x-auto,
+html[data-pdf-export='1'] .presentation-pdf-capture-root .overflow-x-scroll {
+  overflow-x: visible !important;
+}
+
+html[data-pdf-export='1'] .presentation-pdf-capture-root .overflow-y-auto,
+html[data-pdf-export='1'] .presentation-pdf-capture-root .overflow-y-scroll {
+  overflow-y: visible !important;
+}
+
+/* Use full capture width; centered columns stay centered with wider canvas */
+html[data-pdf-export='1'] .presentation-pdf-capture-root .max-w-7xl,
+html[data-pdf-export='1'] .presentation-pdf-capture-root .max-w-6xl,
+html[data-pdf-export='1'] .presentation-pdf-capture-root .max-w-5xl,
+html[data-pdf-export='1'] .presentation-pdf-capture-root .max-w-4xl {
+  max-width: 100% !important;
+}
+
+/*
+ * PDF raster (html-to-image / foreignObject) often treats :hover / group-hover as active.
+ * Solutions + Tech stack cards use opacity-0 → group-hover:opacity-100 overlays that read as washed-out.
+ */
+html[data-pdf-export='1'] .presentation-pdf-capture-root [class*='opacity-0'][class*='group-hover:opacity-100'] {
+  display: none !important;
+}
+
+html[data-pdf-export='1'] .presentation-pdf-capture-root [class*='opacity-5'][class*='group-hover:opacity-10'] {
+  opacity: 0.05 !important;
+}
+
+html[data-pdf-export='1'] .presentation-pdf-capture-root [class*='opacity-10'][class*='group-hover:opacity-20'] {
+  opacity: 0.1 !important;
+}
+
+html[data-pdf-export='1'] .presentation-pdf-capture-root [class*='bg-surface'][class*='hover:bg-surface-hover'] {
+  background-color: var(--color-surface) !important;
+}
+
+html[data-pdf-export='1'] .presentation-pdf-capture-root [class*='bg-background'][class*='hover:bg-surface-hover'] {
+  background-color: var(--color-background) !important;
+}
+
+html[data-pdf-export='1'] .presentation-pdf-capture-root [class*='group-hover:bg-success/10'] {
+  background-color: var(--color-surface) !important;
+}
+
+html[data-pdf-export='1'] .presentation-pdf-capture-root [class*='group-hover:scale-110'],
+html[data-pdf-export='1'] .presentation-pdf-capture-root [class*='group-hover:translate-x'] {
+  transform: none !important;
+}
+
+html[data-pdf-export='1'] .presentation-pdf-capture-root [class*='group-hover:underline'] {
+  text-decoration: none !important;
+}
+
+html[data-pdf-export='1'] .presentation-pdf-capture-root tbody tr[class*='hover:bg-surface-hover'] {
+  background-color: transparent !important;
+}
+
+html[data-pdf-export='1'] .presentation-pdf-capture-root tbody tr[class*='bg-success/10'] {
+  background-color: color-mix(in srgb, var(--color-success) 10%, transparent) !important;
+}
+
+/* Match live deck: vertically center slide content inside the capture box */
+html[data-pdf-export='1'] .presentation-pdf-capture-root .presentation-pdf-capture-slide.presentation-slide-shell > section,
+html[data-pdf-export='1'] .presentation-pdf-capture-root .presentation-pdf-capture-slide.presentation-slide-shell > footer {
+  justify-content: center !important;
+}
+
+html[data-pdf-export='1'] .presentation-pdf-capture-slide.presentation-slide-shell {
+  width: 100% !important;
+  min-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+html[data-pdf-export='1'] .presentation-pdf-capture-slide.presentation-slide-shell > section,
+html[data-pdf-export='1'] .presentation-pdf-capture-slide.presentation-slide-shell > footer {
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+@theme inline {
+  --font-display: var(--font-inter);
+  --font-body: var(--font-inter);
+  --font-mono: var(--font-inter);
+
+  --color-background: var(--color-background);
+  --color-surface: var(--color-surface);
+  --color-surface-hover: var(--color-surface-hover);
+  --color-ink: var(--color-ink);
+  --color-ink-muted: var(--color-ink-muted);
+  --color-ink-muted-light: var(--color-ink-muted-light);
+  --color-success: var(--color-success);
+  --color-success-hover: var(--color-success-hover);
+  --color-danger: var(--color-danger);
+  --color-warning: var(--color-warning);
+  --color-border: var(--color-border);
+  --color-accent: var(--color-accent);
+  --color-accent-border: var(--color-accent-border);
+  --color-accent-text: var(--color-accent-text);
+}
+
+@layer base {
+  /**
+   * Hide the system cursor only while the custom cursor overlay is active.
+   * See CustomCursor — it toggles `html.custom-cursor-active`.
+   * (Unconditional cursor:none here made the pointer vanish when the overlay was off.)
+   */
+  html.custom-cursor-active body {
+    cursor: none;
+  }
+
+  html.custom-cursor-active a,
+  html.custom-cursor-active button {
+    cursor: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* Mermaid: no pre/code styling when block is a diagram */
+.prose pre:has(.mermaid-block) {
+  padding: 0;
+  background: transparent;
+  border: none;
+  margin: 0;
+}
+
+@layer utilities {
+  .bg-grid-pattern {
+    background-image: linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
+                      linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .bg-grain {
+    position: relative;
+  }
+
+  .bg-grain::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    opacity: 0.03;
+    pointer-events: none;
+    z-index: 10;
+  }
+
+  .text-glow {
+    text-shadow: 0 0 20px rgba(16, 185, 129, 0.4);
+  }
+
+  .border-glow {
+    box-shadow: 0 0 15px rgba(16, 185, 129, 0.15);
+  }
+
+  .icon-glow {
+    filter: drop-shadow(0 0 15px rgba(16, 185, 129, 0.4));
+  }
+}
+
+/* Presentation deck: layered atmosphere (gradients + vignette + grid) */
+.presentation-deck-atmosphere {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.presentation-deck-atmosphere::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse 130% 90% at 8% -5%,
+      color-mix(in srgb, var(--color-success) 16%, transparent) 0%,
+      transparent 55%
+    ),
+    radial-gradient(
+      ellipse 100% 75% at 96% 8%,
+      color-mix(in srgb, var(--color-success) 9%, transparent) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      ellipse 95% 60% at 50% 108%,
+      color-mix(in srgb, var(--color-border) 45%, transparent) 0%,
+      transparent 42%
+    ),
+    radial-gradient(
+      ellipse 70% 55% at 50% 45%,
+      color-mix(in srgb, var(--color-surface) 55%, transparent) 0%,
+      transparent 68%
+    ),
+    var(--color-background);
+}
+
+.presentation-deck-atmosphere::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.24;
+  background-image:
+    linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
+  background-size: 44px 44px;
+  background-position: center center;
+  -webkit-mask-image: radial-gradient(ellipse 92% 78% at 50% 42%, #000 0%, transparent 72%);
+  mask-image: radial-gradient(ellipse 92% 78% at 50% 42%, #000 0%, transparent 72%);
+}
+
+.dark .presentation-deck-atmosphere::before {
+  background:
+    radial-gradient(
+      ellipse 130% 90% at 10% -5%,
+      color-mix(in srgb, var(--color-success) 26%, transparent) 0%,
+      transparent 58%
+    ),
+    radial-gradient(
+      ellipse 95% 70% at 100% 0%,
+      color-mix(in srgb, var(--color-success) 12%, transparent) 0%,
+      transparent 52%
+    ),
+    radial-gradient(
+      ellipse 90% 55% at 48% 105%,
+      color-mix(in srgb, var(--color-border) 30%, transparent) 0%,
+      transparent 48%
+    ),
+    radial-gradient(
+      ellipse 65% 50% at 50% 48%,
+      color-mix(in srgb, var(--color-surface) 40%, transparent) 0%,
+      transparent 75%
+    ),
+    var(--color-background);
+}
+
+.dark .presentation-deck-atmosphere::after {
+  opacity: 0.18;
+}
+
+/* Presentation deck: sections fill slide; center block; full-bleed backgrounds */
+.presentation-slide-viewport {
+  min-height: 100dvh;
+}
+
+.presentation-slide-shell {
+  width: 100%;
+}
+
+.presentation-slide-shell > section {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 100% !important;
+  min-height: 100dvh !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-items: stretch !important;
+  border-top-width: 0 !important;
+  padding-top: clamp(1rem, 4dvh, 2.5rem) !important;
+  padding-bottom: clamp(1rem, 4dvh, 2.5rem) !important;
+}
+
+.presentation-slide-shell > footer {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 100% !important;
+  min-height: 100dvh !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-items: center !important;
+  border-top-width: 0 !important;
+  padding-top: clamp(1rem, 4dvh, 2.5rem) !important;
+  padding-bottom: clamp(1rem, 4dvh, 2.5rem) !important;
+}
+
+/* Token match only — `inset-x-0` must NOT match (substring "inset-0" broke bottom gradients / 1px rails). */
+.presentation-slide-shell > section > [class*="absolute"][class~="inset-0"] {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 100% !important;
+}
+
+/* Off-screen PDF capture: wide enough for md/lg layouts so tables don't get overflow-x scrollbars */
+.presentation-pdf-capture-root {
+  position: fixed;
+  left: -10000px;
+  top: 0;
+  width: min(100vw, 1920px);
+  max-width: 1920px;
+  z-index: -1;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.presentation-pdf-capture-slide {
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.presentation-pdf-capture-root .presentation-slide-shell > section,
+.presentation-pdf-capture-root .presentation-slide-shell > footer {
+  min-height: auto !important;
+}
+
+/* During PDF export, padded capture size must stay filled with slide background (no white bands). */
+html[data-pdf-export='1'] .presentation-pdf-capture-slide.presentation-slide-shell {
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+html[data-pdf-export='1'] .presentation-pdf-capture-slide.presentation-slide-shell > section,
+html[data-pdf-export='1'] .presentation-pdf-capture-slide.presentation-slide-shell > footer {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  align-self: stretch !important;
+  align-items: stretch !important;
+}
+
+html[data-pdf-export='1'] .presentation-pdf-capture-slide.presentation-slide-shell > footer {
+  align-items: center !important;
+}
+
+/* Full-bleed imagery slides: PDF export otherwise sets min-height:0 and next/image can rasterize blank */
+html[data-pdf-export='1'] .presentation-pdf-capture-slide.presentation-slide-shell > section[data-pdf-fullbleed='true'] {
+  flex: 1 1 auto !important;
+  min-height: 100vh !important;
+  min-height: 100dvh !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+}
+
+/* Shell must match slide height or html-to-image leaves bg-background bands around the raster */
+html[data-pdf-export='1']
+  .presentation-pdf-capture-slide.presentation-slide-shell:has(> section[data-pdf-fullbleed='true']) {
+  min-height: 100vh !important;
+  min-height: 100dvh !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  background-color: #050505 !important;
+}
+
+/* Presentation: print / PDF (active only on /presentation via html.presentation-active) */
+.presentation-print-only {
+  display: none;
+}
+
+@media print {
+  html.presentation-active body,
+  html.presentation-active a,
+  html.presentation-active button {
+    cursor: auto !important;
+  }
+
+  html.presentation-active .presentation-chrome,
+  html.presentation-active .presentation-deck-chrome {
+    display: none !important;
+  }
+
+  html.presentation-active .presentation-screen-only {
+    display: none !important;
+  }
+
+  html.presentation-active .presentation-print-only {
+    display: block !important;
+  }
+
+  html.presentation-active .presentation-print-slide {
+    page-break-after: always;
+    break-after: page;
+    min-height: 100vh;
+    box-sizing: border-box;
+  }
+
+  html.presentation-active .presentation-print-slide:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+}
