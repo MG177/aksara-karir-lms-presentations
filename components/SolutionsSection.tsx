@@ -1,28 +1,28 @@
 'use client';
 
 import { motion } from 'motion/react';
-import { MapPin, MessageSquare, FileSearch, Zap } from 'lucide-react';
+import { CalendarDays, FileStack, GraduationCap, Mail } from 'lucide-react';
 
 const objectives = [
   {
-    icon: <FileSearch className="w-6 h-6 text-success" />,
-    title: 'The Talk Ledger',
-    description: 'Continuously updated, publicly verifiable feed of environmental promises. Daily webcrawl, AI summaries, Walk-o-Meter scores, and Watchdog Commentary.',
+    icon: <GraduationCap className="w-6 h-6 text-success" />,
+    title: 'Registration & access',
+    description: 'Supabase Auth sessions plus TypeORM-backed roles so learners, instructors, and admins see the right cohorts and actions.',
   },
   {
-    icon: <MessageSquare className="w-6 h-6 text-success" />,
-    title: 'Bang Jaga AI',
-    description: 'RAG-grounded legal assistant for Perda/UU. Draft Surat Pengaduan, upload evidence, live-streaming preview, PDF export, Share to Map.',
+    icon: <CalendarDays className="w-6 h-6 text-success" />,
+    title: 'Schedules',
+    description: 'Published programs and sessions per docs/features/feat-schedule.md. Zoom or other live attendance as a system of record is out of current scope unless labeled future.',
   },
   {
-    icon: <MapPin className="w-6 h-6 text-success" />,
-    title: 'Walk-o-Meter',
-    description: 'Interactive map and evidence feed. Community verifications (Yes/No + photo + GPS), citizen complaints, trust tiers, Regional Leaderboard.',
+    icon: <FileStack className="w-6 h-6 text-success" />,
+    title: 'File repository',
+    description: 'Course packs and evidence attachments on Cloudflare R2 with server-mediated access—see feat-file-repository.md.',
   },
   {
-    icon: <Zap className="w-6 h-6 text-ink-muted" />,
-    title: 'Profile & Gamification',
-    description: '7 Watchdog Levels from Warga Baru to Penjaga Lingkungan. Verified Citizen Badge, XP for civic actions, notification triggers.',
+    icon: <Mail className="w-6 h-6 text-ink-muted" />,
+    title: 'Certificates & comms',
+    description: 'PDF certificates per feat-certificates.md; Resend for email; WAHA for WhatsApp where the instance is configured (ADR: WAHA vs Meta).',
   },
 ];
 
@@ -38,13 +38,13 @@ export default function SolutionsSection() {
             transition={{ duration: 0.8 }}
           >
             <h2 className="font-display text-2xl sm:text-4xl md:text-6xl font-bold uppercase tracking-tighter mb-4 sm:mb-6">
-              Solutions & <br />
+              Solution &amp; <br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#34D399] to-success">
-                Objectives
+                objectives
               </span>
             </h2>
             <p className="text-ink-muted text-base sm:text-lg font-mono leading-relaxed mb-6 sm:mb-8">
-              WIWOKDETOK provides a single source of truth where the rakyat kecil can compare what politicians say with what is actually happening on the ground. The Talk (promises) meets The Walk (evidence) — with legal tools and AI to make accountability real.
+              Lumen Dev&apos;s build gives Aksara Karir operators and learners one place to run Indonesian mining/geology training: enroll, follow the schedule, pull the canonical file set, and download a certificate—without claiming payment-gateway, Zoom-attendance, or marketing-site scope the MOC marks as out.
             </p>
             <div className="h-px w-full bg-gradient-to-r from-success/50 to-transparent" />
           </motion.div>
@@ -78,24 +78,24 @@ export default function SolutionsSection() {
           transition={{ duration: 0.8 }}
           className="mt-16 md:mt-24"
         >
-          <h3 className="font-display text-2xl sm:text-3xl font-bold mb-8 text-center uppercase tracking-tighter">Key Benefits</h3>
+          <h3 className="font-display text-2xl sm:text-3xl font-bold mb-8 text-center uppercase tracking-tighter">Who benefits</h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="p-6 rounded-2xl bg-surface border border-border">
-              <h4 className="font-display font-bold text-lg mb-3 text-success">For Citizens</h4>
+              <h4 className="font-display font-bold text-lg mb-3 text-success">Learners</h4>
               <p className="text-ink-muted font-mono text-sm leading-relaxed">
-                Verify local promises, report environmental violations with AI legal assistance, and gain a unified voice to demand accountability.
+                Clear schedule, stable materials, and a certificate they can show supervisors or clients.
               </p>
             </div>
             <div className="p-6 rounded-2xl bg-surface border border-border">
-              <h4 className="font-display font-bold text-lg mb-3 text-success">For Institutions</h4>
+              <h4 className="font-display font-bold text-lg mb-3 text-success">Operators</h4>
               <p className="text-ink-muted font-mono text-sm leading-relaxed">
-                Access structured, community-verified data to oversee policy implementation and track regional sustainability goals efficiently.
+                Less manual chasing; repository + completion records centralized for audits (with stabilization backlog items tracked openly).
               </p>
             </div>
             <div className="p-6 rounded-2xl bg-surface border border-border">
-              <h4 className="font-display font-bold text-lg mb-3 text-success">For the Community</h4>
+              <h4 className="font-display font-bold text-lg mb-3 text-success">Lumen Dev</h4>
               <p className="text-ink-muted font-mono text-sm leading-relaxed">
-                Build collective evidence through crowdsourced reporting, fostering a culture of active environmental stewardship and transparency.
+                Delivery anchored in docs/MOC.md and docs/features so scope, risks, and “next steps” stay aligned with stakeholders.
               </p>
             </div>
           </div>

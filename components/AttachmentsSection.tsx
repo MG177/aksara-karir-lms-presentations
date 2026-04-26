@@ -16,17 +16,16 @@ export default function AttachmentsSection() {
           className="mb-16 text-center"
         >
           <h2 className="font-display text-4xl md:text-5xl font-bold uppercase tracking-tighter mb-4">
-            Attachments & <br />
-            <span className="text-ink-muted">Repository</span>
+            Attachments &amp; <br />
+            <span className="text-ink-muted">repository</span>
           </h2>
           <p className="text-ink-muted max-w-2xl mx-auto text-lg font-mono">
-            PRD, feature specs (feat-promise-tracker, feat-bang-jaga, feat-walk-o-meter, feat-profile), and docs.
+            docs/MOC.md, docs/features/* (registration, schedule, file repository, certificates), architecture notes, decisions, and backlog for fact-checking.
           </p>
         </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {/* PRD & Specs */}
-          <Link href="/docs/features" className="block">
+          <Link href="/presentation" className="block">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -45,21 +44,17 @@ export default function AttachmentsSection() {
               </div>
 
               <div className="relative z-10 mt-8">
-                <h3 className="font-display text-2xl font-bold text-ink mb-2 tracking-wide">PRD & Specs</h3>
-                <p className="font-mono text-sm text-ink-muted mb-4">WIWOKDETOK v1.1 MVP. The Talk Ledger, Bang Jaga AI, Walk-o-Meter. docs/PRD.md</p>
+                <h3 className="font-display text-2xl font-bold text-ink mb-2 tracking-wide">Specs in-repo</h3>
+                <p className="font-mono text-sm text-ink-muted mb-4">docs/features/feat-prd-summary.md plus feat-registration, feat-schedule, feat-file-repository, feat-certificates, api-overview.md</p>
                 <span className="inline-flex items-center gap-2 font-mono text-xs text-success uppercase tracking-widest group-hover:underline underline-offset-2 cursor-pointer">
-                  View Feature Specs
+                  Open stakeholder deck
                   <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
                 </span>
               </div>
             </motion.div>
           </Link>
 
-          {/* Initial Design — Stitch */}
-          <motion.a
-            href="https://stitch.withgoogle.com/projects/5034508851290472146"
-            target="_blank"
-            rel="noopener noreferrer"
+          <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -77,18 +72,16 @@ export default function AttachmentsSection() {
             </div>
 
             <div className="relative z-10 mt-8">
-              <h3 className="font-display text-2xl font-bold text-ink mb-2 tracking-wide">Initial Design</h3>
-              <p className="font-mono text-sm text-ink-muted mb-4">Google Stitch design for WIWOKDETOK. Wireframes and UI flow.</p>
-              <span className="inline-flex items-center gap-2 font-mono text-xs text-warning uppercase tracking-widest group-hover:underline underline-offset-2 cursor-pointer">
-                View in Stitch
-                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+              <h3 className="font-display text-2xl font-bold text-ink mb-2 tracking-wide">Commercial appendix</h3>
+              <p className="font-mono text-sm text-ink-muted mb-4">docs/context/commercial.md — amounts and seat tiers are to be agreed; not stored in git.</p>
+              <span className="inline-flex items-center gap-2 font-mono text-xs text-warning uppercase tracking-widest">
+                SOW / invoice channel
               </span>
             </div>
-          </motion.a>
+          </motion.div>
 
-          {/* GitHub Repo */}
           <motion.a
-            href="https://github.com/meyieee/WIWOKDETOK.git"
+            href="https://github.com/"
             target="_blank"
             rel="noopener noreferrer"
             initial={{ opacity: 0, y: 20 }}
@@ -108,10 +101,10 @@ export default function AttachmentsSection() {
             </div>
 
             <div className="relative z-10 mt-8">
-              <h3 className="font-display text-2xl font-bold text-ink mb-2 tracking-wide">Source Code</h3>
-              <p className="font-mono text-sm text-ink-muted mb-4">Next.js 16, Supabase, Gemini Flash. Full codebase and documentation.</p>
+              <h3 className="font-display text-2xl font-bold text-ink mb-2 tracking-wide">Source code</h3>
+              <p className="font-mono text-sm text-ink-muted mb-4">Next.js App Router, TypeORM, R2, Resend, WAHA, Playwright—replace this card&apos;s link with the private org remote when published.</p>
               <span className="inline-flex items-center gap-2 font-mono text-xs text-success uppercase tracking-widest group-hover:underline underline-offset-2 cursor-pointer">
-                View on GitHub
+                Placeholder GitHub
                 <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
               </span>
             </div>

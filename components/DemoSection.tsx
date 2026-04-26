@@ -32,16 +32,16 @@ export default function DemoSection({
         >
           <h2 className="font-display text-2xl sm:text-4xl md:text-6xl font-bold uppercase tracking-tighter mb-3 md:mb-4 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
             <Video className="w-8 h-8 sm:w-10 sm:h-10 text-success shrink-0" />
-            <span>WIWOKDETOK Demo</span>
+            <span>Aksara Karir walkthrough</span>
           </h2>
           <p className="text-ink-muted max-w-2xl mx-auto text-base sm:text-lg font-mono mb-4">
-            Walk-o-Meter map with evidence pins. Bang Jaga AI chat. The Talk Ledger promise feed.
+            Registration, cohort schedule, R2-backed reader, certificate download, Resend/WAHA touchpoints—when a narrated capture is available.
           </p>
           <Link
             href="/demo"
             className="inline-flex items-center gap-2 font-mono text-xs text-success hover:text-success-hover uppercase tracking-widest transition-colors"
           >
-            Watch full demo
+            Open demo page
             <span className="text-ink-muted">→</span>
           </Link>
         </motion.div>
@@ -65,33 +65,32 @@ export default function DemoSection({
             </video>
           ) : (
             <div className="absolute inset-0 bg-gradient-to-br from-surface to-background flex items-center justify-center">
-              <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&q=80&w=1920')] opacity-20 bg-cover bg-center" />
+              <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&q=80&w=1920')] opacity-20 bg-cover bg-center" />
 
               <div className="relative z-10 flex flex-col items-center">
                 <button
-                  onClick={() => hasVideo ? setIsPlaying(true) : alert('Demo video coming soon!')}
+                  onClick={() => hasVideo ? setIsPlaying(true) : alert('Configure NEXT_PUBLIC_DEMO_VIDEO_MP4_URL for a narrated walkthrough.')}
                   className="w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 rounded-full bg-success/20 border border-success/50 flex items-center justify-center text-success hover:bg-success hover:text-white transition-all duration-300 group-hover:scale-110 [&>svg]:w-8 [&>svg]:h-8 sm:[&>svg]:w-10 sm:[&>svg]:h-10 md:[&>svg]:w-12 md:[&>svg]:h-12"
                 >
                   <PlayCircle className="w-12 h-12" />
                 </button>
                 <span className="mt-4 sm:mt-6 font-mono text-xs sm:text-sm uppercase tracking-widest text-ink-muted">
-                  {hasVideo ? 'Initialize Playback' : 'Video Coming Soon'}
+                  {hasVideo ? 'Play walkthrough' : 'Video not configured'}
                 </span>
               </div>
             </div>
           )}
 
-          {/* Decorative UI elements around the video */}
           {!isPlaying && (
             <>
               <div className="absolute top-3 left-3 sm:top-6 sm:left-6 font-mono text-[10px] sm:text-xs text-success uppercase tracking-widest flex items-center gap-1.5 sm:gap-2">
-                <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-success animate-pulse" /> LIVE_FEED
+                <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-success animate-pulse" /> LMS_PREVIEW
               </div>
               <div className="absolute top-3 right-3 sm:top-6 sm:right-6 font-mono text-[10px] sm:text-xs text-ink-muted uppercase tracking-widest">
-                REC_001
+                AKSARA_KARIR
               </div>
               <div className="absolute bottom-3 left-3 sm:bottom-6 sm:left-6 font-mono text-[10px] sm:text-xs text-ink-muted uppercase tracking-widest">
-                00:00:00 / 00:05:32
+                00:00:00 / --:--
               </div>
               <div className="absolute bottom-3 right-3 sm:bottom-6 sm:right-6 flex gap-0.5 sm:gap-1">
                 {[...Array(5)].map((_, i) => (

@@ -58,14 +58,14 @@ export default function ProblemStatementSection() {
             The problem
           </p>
           <h2 className="font-display text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-bold uppercase tracking-tighter leading-[0.92] text-white [text-shadow:0_6px_40px_rgba(0,0,0,0.9)]">
-            All talk.
+            Compliance
             <br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-400 to-orange-300 drop-shadow-[0_4px_20px_rgba(0,0,0,0.9)]">
-              No follow-through.
+              without a paper trail.
             </span>
           </h2>
           <p className="mt-6 sm:mt-8 font-mono text-sm sm:text-base md:text-lg text-white/80 tracking-wide max-w-lg mx-auto leading-relaxed [text-shadow:0_2px_16px_rgba(0,0,0,0.85)]">
-            Noise, not proof. The land still waits.
+            Training for mining and geology teams is only as strong as enrollment, schedules, materials, and proof of completion—often scattered across spreadsheets, chat threads, and ad hoc files.
           </p>
         </motion.div>
       </div>

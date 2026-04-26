@@ -3,76 +3,70 @@
 import { motion } from 'motion/react';
 import {
   ArrowRight,
-  Bot,
   CalendarClock,
   Database,
   FileText,
-  Globe2,
-  ImageIcon,
+  FolderOpen,
   Layers,
   Lock,
+  Mail,
   MessageSquare,
   Repeat2,
+  Shield,
   Sparkles,
   Workflow,
 } from 'lucide-react';
 
-const crawlSteps = [
+const lifecycleSteps = [
   {
-    title: 'Trigger',
-    detail: 'Vercel Cron → GET /api/cron/crawl (validate-urls cron for source_status)',
-    icon: CalendarClock,
+    title: 'Auth',
+    detail: 'Supabase Auth session; TypeORM loads user roles and cohort membership',
+    icon: Lock,
     accent: 'border-success/30 bg-success/10 text-success',
   },
   {
-    title: 'Ingest',
-    detail: 'Whitelist RSS + HTTP fetch; cheerio / jsdom, Puppeteer when the source is an SPA',
-    icon: Globe2,
+    title: 'Schedule',
+    detail: 'Published sessions per feat-schedule; learner sees program calendar or list',
+    icon: CalendarClock,
     accent: 'border-success/25 bg-success/5 text-success',
   },
   {
-    title: 'Normalize',
-    detail: 'Classify New Promise · Progress · Fulfillment; dedupe by URL + quote fingerprint',
-    icon: Workflow,
+    title: 'Repository',
+    detail: 'Signed or proxied downloads from Cloudflare R2 per feat-file-repository',
+    icon: FolderOpen,
     accent: 'border-border bg-surface-hover text-ink-muted',
   },
   {
-    title: 'Enrich',
-    detail: 'Gemini Flash: What / When / Budget summaries + 2-line Watchdog commentary',
-    icon: Sparkles,
-    accent: 'border-warning/35 bg-warning/10 text-warning',
-  },
-  {
-    title: 'Persist',
-    detail: 'Supabase: promises, optional crawl cache; crawl_runs audit row',
+    title: 'Completion record',
+    detail: 'Postgres row via TypeORM marks completion; optional assistive checks if spec’d',
     icon: Database,
     accent: 'border-success/35 bg-success/10 text-success',
   },
 ] as const;
 
-const bangJagaSteps = [
+const notifySteps = [
   {
-    title: 'Surface',
-    detail: '/chat — authenticated only; sessions in sidebar, templates + multimodal input',
-    icon: MessageSquare,
+    title: 'Certificate',
+    detail: 'Server PDF from feat-certificates template + completion payload',
+    icon: FileText,
     accent: 'border-warning/35 bg-warning/10 text-warning',
   },
   {
-    title: 'RAG retrieve',
-    detail: 'Embed query (Gemini) → pgvector on regulation_embeddings — Perda / UU scoped by region when possible',
-    icon: Layers,
+    title: 'Email',
+    detail: 'Resend transactional: enrollment, schedule changes, certificate ready',
+    icon: Mail,
     accent: 'border-success/30 bg-success/10 text-success',
   },
   {
-    title: 'Model',
-    detail: 'Gemini Flash: system prompt + retrieved citations + history; vision on up to 5 evidence images (Storage)',
-    icon: Bot,
+    title: 'WhatsApp',
+    detail: 'WAHA HTTP API (decision: not Meta Cloud in current scope) when instance configured',
+    icon: MessageSquare,
     accent: 'border-warning/25 bg-warning/5 text-warning',
   },
   {
-    title: 'Artifacts',
-    detail: 'Surat Pengaduan preview / PDF export; Quick-Copy; optional Share to Map → walk_o_meter_reports',
-    icon: FileText,
+    title: 'Ops backlog',
+    detail: 'P0: cron reliability, backups, RLS evaluation, staging, observability—docs/backlog',
+    icon: Shield,
     accent: 'border-border bg-surface-hover text-ink-muted',
   },
 ] as const;
@@ -101,22 +95,20 @@ export default function InfrastructureSection() {
           className="mb-12 text-center md:mb-14"
         >
           <p className="mb-3 font-mono text-xs uppercase tracking-[0.3em] text-ink-muted">
-            F-001 · F-002 — docs/features
+            docs/features · docs/architecture
           </p>
           <h2
             id="infra-heading"
             className="font-display text-2xl font-bold uppercase tracking-tighter sm:text-4xl md:text-5xl"
           >
-            Talk Ledger &amp; Bang Jaga
+            Learner lifecycle &amp; notifications
           </h2>
           <p className="mx-auto mt-4 max-w-5xl font-mono text-sm text-ink-muted sm:text-base">
-            How the daily crawler feeds The Talk Ledger, and how the legal assistant grounds answers in
-            regulations — both on the same Next.js + Supabase + Gemini spine.
+            How authenticated users move through schedules and R2-backed materials, then receive certificates and outbound comms on the same Next.js + Postgres spine documented in docs/context/system-overview.md.
           </p>
         </motion.div>
 
         <div className="grid w-full gap-8 lg:grid-cols-2 lg:items-stretch lg:gap-10">
-          {/* Talk Ledger — crawler */}
           <motion.article
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -127,24 +119,23 @@ export default function InfrastructureSection() {
             <div className="border-b border-success/20 bg-gradient-to-r from-success/15 to-transparent px-6 py-5 sm:px-8">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
-                  <p className="font-mono text-[11px] uppercase tracking-widest text-success">F-001 · Promise tracker</p>
+                  <p className="font-mono text-[11px] uppercase tracking-widest text-success">Core LMS path</p>
                   <h3 className="font-display text-xl font-bold uppercase tracking-tight text-ink sm:text-2xl">
-                    Talk Ledger crawler
+                    Access → schedule → files
                   </h3>
                 </div>
                 <div className="flex items-center gap-1.5 rounded-full border border-border bg-background px-3 py-1 font-mono text-[10px] text-ink-muted sm:text-xs">
                   <Repeat2 className="h-3.5 w-3.5 shrink-0 text-success" aria-hidden />
-                  Daily job
+                  TypeORM + R2
                 </div>
               </div>
               <p className="mt-3 font-mono text-xs leading-relaxed text-ink-muted sm:text-sm">
-                Ingests news and social sources into a structured promise feed: classify, dedupe, summarize, store.
-                Failed runs don&apos;t take down reads — stale feed + last-updated is acceptable per spec.
+                Authorization is enforced in application services (ADR: RLS vs TypeORM). Adding Postgres RLS later is backlog hardening—not assumed in the MVP narrative.
               </p>
             </div>
 
             <div className="space-y-0 px-4 py-4 sm:px-6 sm:py-6">
-              {crawlSteps.map((step, idx) => (
+              {lifecycleSteps.map((step, idx) => (
                 <div key={step.title}>
                   {idx > 0 && (
                     <div className="flex justify-center py-0.5" aria-hidden>
@@ -172,14 +163,11 @@ export default function InfrastructureSection() {
 
             <div className="border-t border-border/80 bg-background/60 px-6 py-4 sm:px-8">
               <p className="font-mono text-[11px] leading-relaxed text-ink-muted sm:text-xs">
-                <strong className="text-ink">Ops constraints:</strong> respect robots.txt and rate limits; optional raw
-                snapshots in Supabase Storage; queue (e.g. Inngest/QStash) if crawl work outgrows a single cron
-                invocation.
+                <strong className="text-ink">Note:</strong> reliable reminder crons and backup drills live in docs/backlog/p0-stabilization.md—call them out in “next steps,” not as already solved.
               </p>
             </div>
           </motion.article>
 
-          {/* Bang Jaga */}
           <motion.article
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -190,24 +178,23 @@ export default function InfrastructureSection() {
             <div className="border-b border-warning/25 bg-gradient-to-r from-warning/15 to-transparent px-6 py-5 sm:px-8">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
-                  <p className="font-mono text-[11px] uppercase tracking-widest text-warning">F-002 · Bang Jaga AI</p>
+                  <p className="font-mono text-[11px] uppercase tracking-widest text-warning">Completion &amp; comms</p>
                   <h3 className="font-display text-xl font-bold uppercase tracking-tight text-ink sm:text-2xl">
-                    Chat &amp; RAG stack
+                    Certificates + Resend + WAHA
                   </h3>
                 </div>
                 <div className="flex items-center gap-1.5 rounded-full border border-border bg-background px-3 py-1 font-mono text-[10px] text-ink-muted sm:text-xs">
-                  <Lock className="h-3.5 w-3.5 shrink-0 text-warning" aria-hidden />
-                  Auth required
+                  <Sparkles className="h-3.5 w-3.5 shrink-0 text-warning" aria-hidden />
+                  Optional Gemini assist
                 </div>
               </div>
               <p className="mt-3 font-mono text-xs leading-relaxed text-ink-muted sm:text-sm">
-                Every reply pulls top-k regulation chunks from pgvector, then Gemini composes an answer with citations —
-                same model family as Watchdog copy, different system prompt.
+                PDF issuance is server-side; email uses Resend; WhatsApp uses WAHA when ops provisions it—matching docs/decisions/whatsapp-waha-vs-meta.md.
               </p>
             </div>
 
             <div className="space-y-0 px-4 py-4 sm:px-6 sm:py-6">
-              {bangJagaSteps.map((step, idx) => (
+              {notifySteps.map((step, idx) => (
                 <div key={step.title}>
                   {idx > 0 && (
                     <div className="flex justify-center py-0.5" aria-hidden>
@@ -235,13 +222,13 @@ export default function InfrastructureSection() {
 
             <div className="flex flex-wrap items-center gap-2 border-t border-border/80 bg-background/60 px-6 py-4 sm:px-8">
               <div className="inline-flex items-center gap-2 rounded-lg border border-border px-2.5 py-1.5 font-mono text-[10px] text-ink-muted sm:text-xs">
-                <ImageIcon className="h-3.5 w-3.5 text-ink-muted" aria-hidden />
-                Evidence → Supabase Storage
+                <Layers className="h-3.5 w-3.5 text-ink-muted" aria-hidden />
+                feat-certificates + Resend
               </div>
               <ArrowRight className="hidden h-4 w-4 text-ink-muted/50 sm:block" aria-hidden />
               <div className="inline-flex items-center gap-2 rounded-lg border border-border px-2.5 py-1.5 font-mono text-[10px] text-ink-muted sm:text-xs">
-                <Database className="h-3.5 w-3.5 text-success" aria-hidden />
-                regulations + regulation_embeddings
+                <Workflow className="h-3.5 w-3.5 text-success" aria-hidden />
+                WAHA session (ops-owned)
               </div>
             </div>
           </motion.article>
@@ -254,8 +241,7 @@ export default function InfrastructureSection() {
           transition={{ duration: 0.4, delay: 0.2 }}
           className="mx-auto mt-10 max-w-5xl text-center font-mono text-[11px] text-ink-muted sm:text-xs"
         >
-          Shared platform: Next.js Server Actions &amp; route handlers, Supabase Postgres with RLS, Gemini API keys via
-          env — no second deployable API.
+          Shared platform: Next.js Server Actions &amp; route handlers, Postgres via TypeORM, secrets via env—no second deployable API required for the documented MVP.
         </motion.p>
       </div>
     </section>

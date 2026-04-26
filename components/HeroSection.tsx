@@ -20,8 +20,8 @@ export default function HeroSection() {
         >
           <div className="h-px w-12 bg-success shrink-0" />
           <span className="font-mono text-success text-xs sm:text-sm tracking-widest uppercase">
-            <span className="sm:hidden">Project Proposal v1.1</span>
-            <span className="hidden sm:inline">Project Proposal v1.1 · Codename: No Omon-Omon</span>
+            <span className="sm:hidden">Stakeholder deck</span>
+            <span className="hidden sm:inline">Stakeholder deck · Aksara Karir × Lumen Dev</span>
           </span>
         </motion.div>
 
@@ -31,9 +31,9 @@ export default function HeroSection() {
           transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
           className="font-display text-5xl md:text-7xl lg:text-8xl font-bold leading-[0.95] md:leading-[0.9] tracking-tighter mb-8 uppercase"
         >
-          The Talk & <br />
+          Training that <br />
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#34D399] to-success">
-            The Walk
+            holds up in the field
           </span>
         </motion.h1>
         <motion.p
@@ -42,7 +42,7 @@ export default function HeroSection() {
           transition={{ duration: 0.8, delay: 0.4, ease: "easeOut" }}
           className="text-ink-muted font-mono text-base md:text-lg max-w-xl mb-8"
         >
-          Turning political rhetoric into environmental accountability through AI and community action.
+          An LMS for mining and geology programs in Indonesia—schedules, materials, certificates, and notifications—documented in-repo and built on Next.js, Supabase Auth, Postgres via TypeORM, R2, WAHA, and Resend.
         </motion.p>
 
         <motion.div
@@ -53,22 +53,19 @@ export default function HeroSection() {
         >
           <div>
             <h3 className="font-mono text-xs text-ink-muted uppercase tracking-wider mb-2">Product</h3>
-            <p className="font-medium text-lg">WIWOKDETOK</p>
+            <p className="font-medium text-lg">Aksara Karir</p>
           </div>
           <div>
-            <h3 className="font-mono text-xs text-ink-muted uppercase tracking-wider mb-2">Members</h3>
-            <ul className="font-medium text-lg space-y-1">
-              <li>Meilyan Siwy</li>
-              <li>Oxilia Kosegeran</li>
-            </ul>
+            <h3 className="font-mono text-xs text-ink-muted uppercase tracking-wider mb-2">Deliverer</h3>
+            <p className="font-medium text-lg">Lumen Dev</p>
           </div>
           <div>
-            <h3 className="font-mono text-xs text-ink-muted uppercase tracking-wider mb-2">Institution</h3>
-            <p className="font-medium text-lg">Klabat University</p>
+            <h3 className="font-mono text-xs text-ink-muted uppercase tracking-wider mb-2">Domain</h3>
+            <p className="font-medium text-lg">Mining &amp; geology LMS · Indonesia</p>
           </div>
           <div>
-            <h3 className="font-mono text-xs text-ink-muted uppercase tracking-wider mb-2">Category</h3>
-            <p className="font-medium text-lg text-success">Web App</p>
+            <h3 className="font-mono text-xs text-ink-muted uppercase tracking-wider mb-2">Format</h3>
+            <p className="font-medium text-lg text-success">Web app</p>
           </div>
         </motion.div>
       </div>
@@ -82,7 +79,7 @@ export default function HeroSection() {
         <div className="w-12 h-12 rounded-full border border-border flex items-center justify-center interactive hover:bg-surface-hover transition-colors">
           <ArrowDownRight className="w-5 h-5 text-success" />
         </div>
-        <span className="font-mono text-xs text-ink-muted uppercase tracking-widest">Scroll to initialize</span>
+        <span className="font-mono text-xs text-ink-muted uppercase tracking-widest">Scroll to continue</span>
       </motion.div>
     </section>
   );

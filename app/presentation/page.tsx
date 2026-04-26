@@ -16,7 +16,7 @@ export default function PresentationPage() {
       slides={PROPOSAL_SLIDE_ENTRIES}
       context={context}
       config={{
-        pdfFileName: 'wiwokdetok-proposal',
+        pdfFileName: 'aksara-karir-proposal',
         homeLabel: 'Proposal',
         homeHref: '/',
       }}

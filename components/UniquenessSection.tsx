@@ -33,26 +33,26 @@ export default function UniquenessSection() {
             className="w-full lg:w-2/3"
           >
             <h2 className="font-display text-2xl sm:text-4xl md:text-6xl font-bold uppercase tracking-tighter mb-4 sm:mb-6">
-              The Unforgettable <br />
-              <span className="text-success">Difference</span>
+              What makes this <br />
+              <span className="text-success">credible</span>
             </h2>
             <div className="space-y-4 sm:space-y-6 text-ink-muted font-mono text-base sm:text-lg leading-relaxed">
               <p>
-                WIWOKDETOK bridges <strong className="text-ink">The Talk</strong> (what politicians promise) and <strong className="text-ink">The Walk</strong> (what actually happens). The Walk-o-Meter score combines community Yes/No votes (60%) with official progress (40%) — a single, verifiable accountability metric.
+                Domain-specific: <strong className="text-ink">mining and geology training</strong> in <strong className="text-ink">Indonesia</strong>, not a generic content marketplace—schedules and repository objects map to real cohort obligations.
               </p>
               <p>
-                Bang Jaga AI grounds answers in real <strong className="text-ink">Perda</strong> and <strong className="text-ink">UU</strong> via RAG. No invented laws. Citizens get Surat Pengaduan drafts, evidence upload, and Share to Map — turning consultation into on-the-ground visibility.
+                Stack choices are documented: <strong className="text-ink">WAHA</strong> over Meta Cloud for WhatsApp (see docs/decisions), <strong className="text-ink">TypeORM</strong> as the primary data layer with RLS called out as backlog hardening, and <strong className="text-ink">R2</strong> for files so the LMS is not fighting attachment limits in Postgres.
               </p>
             </div>
 
             <div className="mt-8 sm:mt-12 grid grid-cols-2 gap-4 sm:gap-6 border-t border-border pt-6 sm:pt-8">
               <div>
-                <div className="text-2xl sm:text-4xl font-display font-bold text-ink mb-1 sm:mb-2">7<span className="text-success text-lg sm:text-2xl"> Levels</span></div>
-                <div className="text-[10px] sm:text-xs font-mono text-ink-muted uppercase tracking-widest">Watchdog Hierarchy (Warga Baru → Penjaga Lingkungan)</div>
+                <div className="text-2xl sm:text-4xl font-display font-bold text-ink mb-1 sm:mb-2">Docs<span className="text-success text-lg sm:text-2xl"> first</span></div>
+                <div className="text-[10px] sm:text-xs font-mono text-ink-muted uppercase tracking-widest">feat-* + MOC as acceptance anchor</div>
               </div>
               <div>
-                <div className="text-2xl sm:text-4xl font-display font-bold text-ink mb-1 sm:mb-2">25+<span className="text-success text-lg sm:text-2xl"> Votes</span></div>
-                <div className="text-[10px] sm:text-xs font-mono text-ink-muted uppercase tracking-widest">Ground Truth Badge Threshold</div>
+                <div className="text-2xl sm:text-4xl font-display font-bold text-ink mb-1 sm:mb-2">Playwright<span className="text-success text-lg sm:text-2xl"> e2e</span></div>
+                <div className="text-[10px] sm:text-xs font-mono text-ink-muted uppercase tracking-widest">Critical path coverage</div>
               </div>
             </div>
           </motion.div>
