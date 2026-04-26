@@ -1,24 +1,33 @@
 import path from 'path';
 
 /**
- * Doc entries for /docs/features. path is relative to project root docs/ directory.
+ * Doc entries for /docs/features. path is relative to project root `specs/` directory
+ * (the `docs/` path is a git submodule in this repo; feature markdown lives under `specs/features/`).
  */
 export type DocEntry = {
   slug: string;
   label: string;
   featureId: string;
-  /** Path relative to docs/ — can be anywhere under docs/ (e.g. features/feat-x.md, architecture/adr.md) */
+  /** Path relative to specs/ — served at /docs/features/:slug */
   path: string;
 };
 
 export const DOCS: readonly DocEntry[] = [
-  { slug: 'db-erd', label: 'DB ERD', featureId: 'DB', path: 'db-erd.md' },
-  { slug: 'promise-tracker', label: 'Promise Tracker (Talk Ledger)', featureId: 'F-001', path: 'features/feat-promise-tracker.md' },
-  { slug: 'bang-jaga', label: 'Bang Jaga AI', featureId: 'F-002', path: 'features/feat-bang-jaga.md' },
-  { slug: 'walk-o-meter', label: 'Walk-o-Meter', featureId: 'F-003', path: 'features/feat-walk-o-meter.md' },
-  { slug: 'profile', label: 'Profile & Gamification', featureId: 'F-004', path: 'features/feat-profile.md' },
+  { slug: 'prd-summary', label: 'PRD summary', featureId: 'P-000', path: 'features/feat-prd-summary.md' },
+  { slug: 'registration', label: 'Registration', featureId: 'F-101', path: 'features/feat-registration.md' },
+  { slug: 'schedule', label: 'Schedule', featureId: 'F-102', path: 'features/feat-schedule.md' },
+  { slug: 'file-repository', label: 'File repository', featureId: 'F-103', path: 'features/feat-file-repository.md' },
+  {
+    slug: 'file-repository-implementation',
+    label: 'File repository (implementation)',
+    featureId: 'F-103b',
+    path: 'features/feat-file-repository-implementation.md',
+  },
+  { slug: 'certificates', label: 'Certificates', featureId: 'F-104', path: 'features/feat-certificates.md' },
+  { slug: 'api-overview', label: 'API overview', featureId: 'API', path: 'features/api-overview.md' },
+  { slug: 'deck-copy-mapping', label: 'Deck copy → specs', featureId: 'META', path: 'features/deck-copy-source-mapping.md' },
 ];
 
 export function getDocFilePath(relativePath: string): string {
-  return path.join(process.cwd(), 'docs', relativePath);
+  return path.join(process.cwd(), 'specs', relativePath);
 }

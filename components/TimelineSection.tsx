@@ -1,40 +1,44 @@
 'use client';
 
 import { motion } from 'motion/react';
-import { Lightbulb, FileText, Code, Rocket } from 'lucide-react';
+import { UserPlus, CalendarClock, FolderOpen, BadgeCheck } from 'lucide-react';
 
 export type TimelineSectionVariant = 'default' | 'presentation';
 
-const timelineEvents = [
+const journey = [
   {
-    date: '2-3 March',
-    title: 'Brainstorm Ideas',
-    description: 'Ideation, problem definition, and conceptualizing the core features of WIWOKDETOK.',
-    icon: <Lightbulb className="w-6 h-6 text-warning" />,
+    date: 'Step 1',
+    title: 'Register & enroll',
+    description:
+      'Student learner / Professional learner: sign up once, complete payment when required, then enroll in the cohort. Administrator sees enrollment line up with cohort membership.',
+    icon: <UserPlus className="w-6 h-6 text-warning" />,
     color: 'border-warning/30 bg-warning/10',
     dotColor: 'bg-warning',
   },
   {
-    date: '3-4 March',
-    title: 'Building PRD & Documentation',
-    description: 'Drafting the Product Requirements Document, defining acceptance criteria, and establishing the single source of truth.',
-    icon: <FileText className="w-6 h-6 text-ink" />,
+    date: 'Step 2',
+    title: 'Show up on schedule',
+    description:
+      'Published sessions with Join opening fifteen minutes before start and optional WhatsApp reminder about one hour before—same schedule surface for learners and admins.',
+    icon: <CalendarClock className="w-6 h-6 text-ink" />,
     color: 'border-border bg-surface',
     dotColor: 'bg-ink',
   },
   {
-    date: '4-13 March',
-    title: 'Developing',
-    description: 'Vibe coding and document-driven system development. Building the full web architecture and AI integrations.',
-    icon: <Code className="w-6 h-6 text-success" />,
+    date: 'Step 3',
+    title: 'Use the right materials',
+    description:
+      'Repository lists files by [Group]; expiry rules end access when policy requires. Downloads use short-lived presigned URLs so learners only fetch what they should, while they should.',
+    icon: <FolderOpen className="w-6 h-6 text-success" />,
     color: 'border-success/30 bg-success/10',
     dotColor: 'bg-success',
   },
   {
-    date: '15 March',
-    title: 'Building Proposal',
-    description: 'Finalizing the presentation, documentation, and this very proposal page for submission.',
-    icon: <Rocket className="w-6 h-6 text-danger" />,
+    date: 'Step 4',
+    title: 'Prove completion',
+    description:
+      'When completion rules pass, learners receive a certificate PDF with a QR anyone can scan to verify—without handing auditors full LMS access.',
+    icon: <BadgeCheck className="w-6 h-6 text-danger" />,
     color: 'border-danger/30 bg-danger/10',
     dotColor: 'bg-danger',
   },
@@ -70,7 +74,7 @@ export default function TimelineSection({ variant = 'default' }: TimelineSection
                 : 'font-display text-2xl sm:text-4xl md:text-5xl font-bold uppercase tracking-tighter mb-4'
             }
           >
-            Project Timeline
+            Learner & admin journey
           </h2>
           <p
             className={
@@ -79,16 +83,15 @@ export default function TimelineSection({ variant = 'default' }: TimelineSection
                 : 'text-ink-muted max-w-2xl mx-auto text-base sm:text-lg font-mono'
             }
           >
-            From concept to production-ready system in under two weeks.
+            Four steps that mirror the feature pillars—registration, schedule, file repository, certificates—end to end for Student learner, Professional learner, and Administrator.
           </p>
         </motion.div>
 
         <div className="relative">
-          {/* Vertical Line */}
           <div className="absolute left-4 md:left-1/2 top-0 bottom-0 w-px bg-border -translate-x-1/2" />
 
           <div className={compact ? 'space-y-5 sm:space-y-6 md:space-y-8' : 'space-y-8 md:space-y-12'}>
-            {timelineEvents.map((event, idx) => {
+            {journey.map((event, idx) => {
               const isEven = idx % 2 === 0;
               return (
                 <motion.div
@@ -100,7 +103,6 @@ export default function TimelineSection({ variant = 'default' }: TimelineSection
                   className={`relative flex flex-col md:flex-row items-start md:items-center ${compact ? 'gap-4 md:gap-0' : 'gap-6 md:gap-0'
                     } ${isEven ? 'md:flex-row-reverse' : ''}`}
                 >
-                  {/* Timeline Dot */}
                   <div
                     className={`absolute left-4 md:left-1/2 w-4 h-4 rounded-full border-2 border-background -translate-x-1/2 md:mt-0 z-10 shadow-sm ${compact ? 'mt-5' : 'mt-6'
                       }`}
@@ -108,7 +110,6 @@ export default function TimelineSection({ variant = 'default' }: TimelineSection
                     <div className={`w-full h-full rounded-full ${event.dotColor}`} />
                   </div>
 
-                  {/* Content Box */}
                   <div
                     className={`w-full md:w-1/2 md:pl-0 pl-12 ${compact
                       ? isEven

@@ -16,8 +16,8 @@ export default function PresentationPage() {
       slides={PROPOSAL_SLIDE_ENTRIES}
       context={context}
       config={{
-        pdfFileName: 'wiwokdetok-proposal',
-        homeLabel: 'Proposal',
+        pdfFileName: 'lms-product-deck',
+        homeLabel: 'Deck',
         homeHref: '/',
       }}
     />

@@ -15,34 +15,35 @@ export default function HeroSection() {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
+          transition={{ duration: 0.8, ease: 'easeOut' }}
           className="flex items-center gap-4 mb-6"
         >
           <div className="h-px w-12 bg-success shrink-0" />
           <span className="font-mono text-success text-xs sm:text-sm tracking-widest uppercase">
-            <span className="sm:hidden">Project Proposal v1.1</span>
-            <span className="hidden sm:inline">Project Proposal v1.1 · Codename: No Omon-Omon</span>
+            <span className="sm:hidden">LMS product overview</span>
+            <span className="hidden sm:inline">LMS product overview · Registration · Schedule · Materials · Certificates</span>
           </span>
         </motion.div>
 
         <motion.h1
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
+          transition={{ duration: 0.8, delay: 0.2, ease: 'easeOut' }}
           className="font-display text-5xl md:text-7xl lg:text-8xl font-bold leading-[0.95] md:leading-[0.9] tracking-tighter mb-8 uppercase"
         >
-          The Talk & <br />
+          One place for <br />
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#34D399] to-success">
-            The Walk
+            cohort learning
           </span>
         </motion.h1>
         <motion.p
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 0.4, ease: "easeOut" }}
+          transition={{ duration: 0.8, delay: 0.4, ease: 'easeOut' }}
           className="text-ink-muted font-mono text-base md:text-lg max-w-xl mb-8"
         >
-          Turning political rhetoric into environmental accountability through AI and community action.
+          For <strong className="text-ink">Student learners</strong>, <strong className="text-ink">Professional learners</strong>, and{' '}
+          <strong className="text-ink">Administrators</strong>: enroll once, join on time, open the right files for your group, and prove completion with a verifiable certificate.
         </motion.p>
 
         <motion.div
@@ -53,22 +54,22 @@ export default function HeroSection() {
         >
           <div>
             <h3 className="font-mono text-xs text-ink-muted uppercase tracking-wider mb-2">Product</h3>
-            <p className="font-medium text-lg">WIWOKDETOK</p>
+            <p className="font-medium text-lg">Cohort LMS</p>
           </div>
           <div>
-            <h3 className="font-mono text-xs text-ink-muted uppercase tracking-wider mb-2">Members</h3>
+            <h3 className="font-mono text-xs text-ink-muted uppercase tracking-wider mb-2">Learners</h3>
             <ul className="font-medium text-lg space-y-1">
-              <li>Meilyan Siwy</li>
-              <li>Oxilia Kosegeran</li>
+              <li>Student learner</li>
+              <li>Professional learner</li>
             </ul>
           </div>
           <div>
-            <h3 className="font-mono text-xs text-ink-muted uppercase tracking-wider mb-2">Institution</h3>
-            <p className="font-medium text-lg">Klabat University</p>
+            <h3 className="font-mono text-xs text-ink-muted uppercase tracking-wider mb-2">Operators</h3>
+            <p className="font-medium text-lg">Administrator</p>
           </div>
           <div>
-            <h3 className="font-mono text-xs text-ink-muted uppercase tracking-wider mb-2">Category</h3>
-            <p className="font-medium text-lg text-success">Web App</p>
+            <h3 className="font-mono text-xs text-ink-muted uppercase tracking-wider mb-2">Surface</h3>
+            <p className="font-medium text-lg text-success">Responsive web</p>
           </div>
         </motion.div>
       </div>

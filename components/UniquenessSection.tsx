@@ -33,26 +33,40 @@ export default function UniquenessSection() {
             className="w-full lg:w-2/3"
           >
             <h2 className="font-display text-2xl sm:text-4xl md:text-6xl font-bold uppercase tracking-tighter mb-4 sm:mb-6">
-              The Unforgettable <br />
-              <span className="text-success">Difference</span>
+              One spine, <br />
+              <span className="text-success">end-to-end proof</span>
             </h2>
             <div className="space-y-4 sm:space-y-6 text-ink-muted font-mono text-base sm:text-lg leading-relaxed">
               <p>
-                WIWOKDETOK bridges <strong className="text-ink">The Talk</strong> (what politicians promise) and <strong className="text-ink">The Walk</strong> (what actually happens). The Walk-o-Meter score combines community Yes/No votes (60%) with official progress (40%) — a single, verifiable accountability metric.
+                <strong className="text-ink">Registration</strong> establishes who the learner is before{' '}
+                <strong className="text-ink">pay/enroll</strong>, so schedule and repository checks always resolve to the same account.
               </p>
               <p>
-                Bang Jaga AI grounds answers in real <strong className="text-ink">Perda</strong> and <strong className="text-ink">UU</strong> via RAG. No invented laws. Citizens get Surat Pengaduan drafts, evidence upload, and Share to Map — turning consultation into on-the-ground visibility.
+                <strong className="text-ink">Schedule</strong> pairs published sessions with a <strong className="text-ink">Join</strong> window (opens fifteen minutes before) and optional{' '}
+                <strong className="text-ink">WhatsApp</strong> reminders (~one hour before) so{' '}
+                <strong className="text-ink">Student learners</strong> and <strong className="text-ink">Professional learners</strong> land in the live block.
+              </p>
+              <p>
+                <strong className="text-ink">File repository</strong> groups materials by <strong className="text-ink">[Group]</strong> and enforces <strong className="text-ink">expiry rules</strong>; downloads use short-lived <strong className="text-ink">presigned URLs</strong> (R2) so browsers never hold long-lived object secrets.
+              </p>
+              <p>
+                <strong className="text-ink">Certificates</strong> close the loop: a <strong className="text-ink">PDF</strong> for the learner and a <strong className="text-ink">QR</strong> path for external verify—so{' '}
+                <strong className="text-ink">Administrators</strong> are not the only trust anchor.
               </p>
             </div>
 
             <div className="mt-8 sm:mt-12 grid grid-cols-2 gap-4 sm:gap-6 border-t border-border pt-6 sm:pt-8">
               <div>
-                <div className="text-2xl sm:text-4xl font-display font-bold text-ink mb-1 sm:mb-2">7<span className="text-success text-lg sm:text-2xl"> Levels</span></div>
-                <div className="text-[10px] sm:text-xs font-mono text-ink-muted uppercase tracking-widest">Watchdog Hierarchy (Warga Baru → Penjaga Lingkungan)</div>
+                <div className="text-2xl sm:text-4xl font-display font-bold text-ink mb-1 sm:mb-2">
+                  15<span className="text-success text-lg sm:text-2xl"> min</span>
+                </div>
+                <div className="text-[10px] sm:text-xs font-mono text-ink-muted uppercase tracking-widest">Join opens before live start</div>
               </div>
               <div>
-                <div className="text-2xl sm:text-4xl font-display font-bold text-ink mb-1 sm:mb-2">25+<span className="text-success text-lg sm:text-2xl"> Votes</span></div>
-                <div className="text-[10px] sm:text-xs font-mono text-ink-muted uppercase tracking-widest">Ground Truth Badge Threshold</div>
+                <div className="text-2xl sm:text-4xl font-display font-bold text-ink mb-1 sm:mb-2">
+                  ~1<span className="text-success text-lg sm:text-2xl"> h</span>
+                </div>
+                <div className="text-[10px] sm:text-xs font-mono text-ink-muted uppercase tracking-widest">Default reminder lead time</div>
               </div>
             </div>
           </motion.div>

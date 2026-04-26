@@ -32,10 +32,10 @@ export default function DemoSection({
         >
           <h2 className="font-display text-2xl sm:text-4xl md:text-6xl font-bold uppercase tracking-tighter mb-3 md:mb-4 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
             <Video className="w-8 h-8 sm:w-10 sm:h-10 text-success shrink-0" />
-            <span>WIWOKDETOK Demo</span>
+            <span>LMS walkthrough</span>
           </h2>
           <p className="text-ink-muted max-w-2xl mx-auto text-base sm:text-lg font-mono mb-4">
-            Walk-o-Meter map with evidence pins. Bang Jaga AI chat. The Talk Ledger promise feed.
+            Enrollment and schedule for Student learner / Professional learner; file downloads by Group; administrator export; certificate PDF + QR verify.
           </p>
           <Link
             href="/demo"
@@ -65,7 +65,7 @@ export default function DemoSection({
             </video>
           ) : (
             <div className="absolute inset-0 bg-gradient-to-br from-surface to-background flex items-center justify-center">
-              <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&q=80&w=1920')] opacity-20 bg-cover bg-center" />
+              <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&q=80&w=1920')] opacity-20 bg-cover bg-center" />
 
               <div className="relative z-10 flex flex-col items-center">
                 <button
@@ -81,17 +81,16 @@ export default function DemoSection({
             </div>
           )}
 
-          {/* Decorative UI elements around the video */}
           {!isPlaying && (
             <>
               <div className="absolute top-3 left-3 sm:top-6 sm:left-6 font-mono text-[10px] sm:text-xs text-success uppercase tracking-widest flex items-center gap-1.5 sm:gap-2">
-                <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-success animate-pulse" /> LIVE_FEED
+                <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-success animate-pulse" /> COHORT_LMS
               </div>
               <div className="absolute top-3 right-3 sm:top-6 sm:right-6 font-mono text-[10px] sm:text-xs text-ink-muted uppercase tracking-widest">
-                REC_001
+                JOIN_T-15M
               </div>
               <div className="absolute bottom-3 left-3 sm:bottom-6 sm:left-6 font-mono text-[10px] sm:text-xs text-ink-muted uppercase tracking-widest">
-                00:00:00 / 00:05:32
+                QR_VERIFY
               </div>
               <div className="absolute bottom-3 right-3 sm:bottom-6 sm:right-6 flex gap-0.5 sm:gap-1">
                 {[...Array(5)].map((_, i) => (

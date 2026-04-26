@@ -22,7 +22,6 @@ export default function ProblemStatementSection() {
       data-pdf-fullbleed="true"
       className="relative isolate box-border min-h-full h-full w-full min-w-0 flex flex-1 flex-col self-stretch overflow-hidden bg-[#050505]"
     >
-      {/* CSS background — html-to-image captures this; next/image often does not */}
       <div
         className="absolute inset-0 z-0 min-h-full min-w-full bg-no-repeat"
         style={{
@@ -58,14 +57,14 @@ export default function ProblemStatementSection() {
             The problem
           </p>
           <h2 className="font-display text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-bold uppercase tracking-tighter leading-[0.92] text-white [text-shadow:0_6px_40px_rgba(0,0,0,0.9)]">
-            All talk.
+            Scattered links.
             <br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-400 to-orange-300 drop-shadow-[0_4px_20px_rgba(0,0,0,0.9)]">
-              No follow-through.
+              No single cohort truth.
             </span>
           </h2>
-          <p className="mt-6 sm:mt-8 font-mono text-sm sm:text-base md:text-lg text-white/80 tracking-wide max-w-lg mx-auto leading-relaxed [text-shadow:0_2px_16px_rgba(0,0,0,0.85)]">
-            Noise, not proof. The land still waits.
+          <p className="mt-6 sm:mt-8 font-mono text-sm sm:text-base md:text-lg text-white/80 tracking-wide max-w-xl mx-auto leading-relaxed [text-shadow:0_2px_16px_rgba(0,0,0,0.85)]">
+            Student learners and professional learners chase join URLs; administrators reconcile payments, files, and proof in different tools.
           </p>
         </motion.div>
       </div>
