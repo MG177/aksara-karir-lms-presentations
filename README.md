@@ -1,20 +1,18 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# WIWOKDETOK project proposal (Next.js)
 
-# Run and deploy your AI Studio app
+Run the proposal site locally.
 
-This contains everything you need to run your app locally.
+## Local setup
 
-View your app in AI Studio: https://ai.studio/apps/8fc941bd-f30f-4645-b753-15e4f8ac4528
+**Prerequisites:** Node.js 20+
 
-## Run Locally
+1. `npm install`
+2. Add `GEMINI_API_KEY` to `.env.local` (for the in-app proposal assistant).
+3. `npm run dev`
 
-**Prerequisites:**  Node.js
+## Scripts
 
+- `npm run dev` — development server
+- `npm run build` / `npm start` — production build and start
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+Other optional env vars: R2 (object storage), WAHA (WhatsApp notifications) — see `lib/r2.ts` and `lib/notify-developer.ts`.
