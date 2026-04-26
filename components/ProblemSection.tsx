@@ -17,7 +17,7 @@ const competitors = [
   {
     name: 'This LMS',
     strengths: ['Register once then pay/enroll', 'Join opens 15 min before; WhatsApp ~1h before', 'Materials by [Group]; certificate PDF + QR verify'],
-    weaknesses: ['Requires correct cohort setup', 'Reminder channel must be configured for WhatsApp'],
+    weaknesses: ['Administrators must configure cohorts, groups, sessions, and files', 'WhatsApp reminders require WAHA to be configured'],
     isOurs: true,
   },
 ];
